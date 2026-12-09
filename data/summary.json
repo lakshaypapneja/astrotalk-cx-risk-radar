@@ -1,0 +1,2106 @@
+{
+  "source": "Google Play Store (com.astrotalk)",
+  "app_id": "com.astrotalk",
+  "pull_timestamp_utc": "2026-12-09 12:19:09 UTC",
+  "store_read_date": "2026-12-09",
+  "captured_count": 1200,
+  "date_range": {
+    "from": "2026-11-18",
+    "to": "2026-12-08"
+  },
+  "official_support": {
+    "whatsapp": "+91 92666 82373",
+    "email": "contact@astrotalk.com",
+    "store_email": "support.store@astrotalk.com",
+    "website": "https://astrotalk.com",
+    "play_store_url": "https://play.google.com/store/apps/details?id=com.astrotalk"
+  },
+  "store_metadata": {
+    "title": "Astrotalk - Talk to Astrologer",
+    "developer": "Astrology & Horoscope",
+    "score": 4.63,
+    "score_exact": 4.6260524,
+    "ratings_total": 1770927,
+    "reviews_total": 285730,
+    "installs": "100,000,000+",
+    "current_version": "1.1.548"
+  },
+  "calculated_metrics": {
+    "score_sum": 4790,
+    "sample_avg_rating": 3.99,
+    "gap_to_headline": -0.64,
+    "one_star_count": 266,
+    "one_star_share_pct": 22.2,
+    "low_star_count": 280,
+    "low_star_share_pct": 23.3,
+    "high_star_count": 902,
+    "total_replied": 122,
+    "overall_reply_rate_pct": 10.2,
+    "low_star_replied": 0,
+    "low_star_unanswered": 280,
+    "low_star_reply_rate_pct": 0.0,
+    "high_star_replied": 122,
+    "high_star_reply_rate_pct": 13.5,
+    "median_reply_hrs_all": 17.6,
+    "median_reply_hrs_all_n": 122,
+    "median_reply_hrs_low": null,
+    "median_reply_hrs_low_n": 0,
+    "median_reply_hrs_high": 17.6,
+    "median_reply_hrs_high_n": 122
+  },
+  "reply_by_star": [
+    {
+      "star": 1,
+      "total": 266,
+      "replied": 0,
+      "unanswered": 266,
+      "reply_rate_pct": 0.0,
+      "median_reply_hrs": null,
+      "latency_sample_n": 0
+    },
+    {
+      "star": 2,
+      "total": 14,
+      "replied": 0,
+      "unanswered": 14,
+      "reply_rate_pct": 0.0,
+      "median_reply_hrs": null,
+      "latency_sample_n": 0
+    },
+    {
+      "star": 3,
+      "total": 18,
+      "replied": 0,
+      "unanswered": 18,
+      "reply_rate_pct": 0.0,
+      "median_reply_hrs": null,
+      "latency_sample_n": 0
+    },
+    {
+      "star": 4,
+      "total": 68,
+      "replied": 0,
+      "unanswered": 68,
+      "reply_rate_pct": 0.0,
+      "median_reply_hrs": null,
+      "latency_sample_n": 0
+    },
+    {
+      "star": 5,
+      "total": 834,
+      "replied": 122,
+      "unanswered": 712,
+      "reply_rate_pct": 14.6,
+      "median_reply_hrs": 17.6,
+      "latency_sample_n": 122
+    }
+  ],
+  "trend_series": [
+    {
+      "date": "2026-11-25",
+      "count": 109,
+      "avg_rating": 4.21,
+      "one_star_count": 20,
+      "one_star_pct": 18.3,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-11-26",
+      "count": 95,
+      "avg_rating": 4.16,
+      "one_star_count": 17,
+      "one_star_pct": 17.9,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-11-27",
+      "count": 26,
+      "avg_rating": 3.0,
+      "one_star_count": 13,
+      "one_star_pct": 50.0,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-11-28",
+      "count": 20,
+      "avg_rating": 2.95,
+      "one_star_count": 10,
+      "one_star_pct": 50.0,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-11-29",
+      "count": 17,
+      "avg_rating": 2.88,
+      "one_star_count": 9,
+      "one_star_pct": 52.9,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-11-30",
+      "count": 20,
+      "avg_rating": 2.7,
+      "one_star_count": 11,
+      "one_star_pct": 55.0,
+      "dominant_version": "1.1.545"
+    },
+    {
+      "date": "2026-12-01",
+      "count": 30,
+      "avg_rating": 3.03,
+      "one_star_count": 12,
+      "one_star_pct": 40.0,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-02",
+      "count": 27,
+      "avg_rating": 3.89,
+      "one_star_count": 7,
+      "one_star_pct": 25.9,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-03",
+      "count": 15,
+      "avg_rating": 3.4,
+      "one_star_count": 5,
+      "one_star_pct": 33.3,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-04",
+      "count": 36,
+      "avg_rating": 3.86,
+      "one_star_count": 10,
+      "one_star_pct": 27.8,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-05",
+      "count": 61,
+      "avg_rating": 3.79,
+      "one_star_count": 17,
+      "one_star_pct": 27.9,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-06",
+      "count": 69,
+      "avg_rating": 3.71,
+      "one_star_count": 21,
+      "one_star_pct": 30.4,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-07",
+      "count": 67,
+      "avg_rating": 4.19,
+      "one_star_count": 12,
+      "one_star_pct": 17.9,
+      "dominant_version": "1.1.548"
+    },
+    {
+      "date": "2026-12-08",
+      "count": 42,
+      "avg_rating": 3.79,
+      "one_star_count": 12,
+      "one_star_pct": 28.6,
+      "dominant_version": "1.1.548"
+    }
+  ],
+  "themes": [
+    {
+      "key": "wallet_billing_refund",
+      "name": "Wallet, Recharge, UPI & Refund Keywords",
+      "short_name": "Wallet, Recharge & Refund Keywords",
+      "rule_summary": "Matches: wallet, refund, deduct/debit, not credited, UPI/Paytm/PhonePe/GPay, payment, recharge, money/paisa/rupee/₹, transaction, loot/fraud/scam",
+      "low_star_mentions": 82,
+      "low_star_denominator": 280,
+      "pct_of_low_star": 29.3,
+      "one_star_mentions": 79,
+      "all_reviews_mentions": 88,
+      "all_reviews_denominator": 1200,
+      "pct_of_all_reviews": 7.3,
+      "replied_low_star": 0,
+      "unanswered_low_star": 82,
+      "reply_rate_low_pct": 0.0
+    },
+    {
+      "key": "ai_generic_fake",
+      "name": "AI, Generic, Scripted & Fake-Prediction Keywords",
+      "short_name": "AI, Generic & Fake Keywords",
+      "rule_summary": "Matches: AI, ChatGPT, bot, automated, generic, copy paste, scripted, fake/farji/jhuth, wrong prediction, not accurate/genuine, bakwas/faltu",
+      "low_star_mentions": 77,
+      "low_star_denominator": 280,
+      "pct_of_low_star": 27.5,
+      "one_star_mentions": 75,
+      "all_reviews_mentions": 108,
+      "all_reviews_denominator": 1200,
+      "pct_of_all_reviews": 9.0,
+      "replied_low_star": 0,
+      "unanswered_low_star": 77,
+      "reply_rate_low_pct": 0.0
+    },
+    {
+      "key": "free_chat_timer",
+      "name": "First-Chat Free, Timer & Forced-Recharge Keywords",
+      "short_name": "First-Chat Free & Timer Keywords",
+      "rule_summary": "Matches: free chat/call/trial, first/1st chat, 2/3/5 min, waste of time, slow reply/typing, round and round, recharge kijiye/force, per minute, disconnected/incomplete",
+      "low_star_mentions": 22,
+      "low_star_denominator": 280,
+      "pct_of_low_star": 7.9,
+      "one_star_mentions": 22,
+      "all_reviews_mentions": 28,
+      "all_reviews_denominator": 1200,
+      "pct_of_all_reviews": 2.3,
+      "replied_low_star": 0,
+      "unanswered_low_star": 22,
+      "reply_rate_low_pct": 0.0
+    },
+    {
+      "key": "remedy_package_upsell",
+      "name": "Puja, Gemstone, AstroMall & Package-Upsell Keywords",
+      "short_name": "Puja, Gemstone & Upsell Keywords",
+      "rule_summary": "Matches: puja/pooja, remedy/upay, package, gemstone/stone, rudraksha, bracelet, AstroMall/store, sell/upsell, fear/scare, dosh/manglik/kaal sarp, expensive/overpriced",
+      "low_star_mentions": 14,
+      "low_star_denominator": 280,
+      "pct_of_low_star": 5.0,
+      "one_star_mentions": 13,
+      "all_reviews_mentions": 24,
+      "all_reviews_denominator": 1200,
+      "pct_of_all_reviews": 2.0,
+      "replied_low_star": 0,
+      "unanswered_low_star": 14,
+      "reply_rate_low_pct": 0.0
+    },
+    {
+      "key": "availability_support_bugs",
+      "name": "Unavailable/Emergency Chat, Wait-Time, Support & Bug Keywords",
+      "short_name": "Availability, Support & Bug Keywords",
+      "rule_summary": "Matches: emergency chat/call, not available/unavailable/offline/busy, wait/queue, customer care/support, no response/reply, crash/hang/freeze/stuck/bug/error/OTP/login, spam/delete account",
+      "low_star_mentions": 9,
+      "low_star_denominator": 280,
+      "pct_of_low_star": 3.2,
+      "one_star_mentions": 9,
+      "all_reviews_mentions": 17,
+      "all_reviews_denominator": 1200,
+      "pct_of_all_reviews": 1.4,
+      "replied_low_star": 0,
+      "unanswered_low_star": 9,
+      "reply_rate_low_pct": 0.0
+    }
+  ],
+  "version_table": {
+    "rows": [
+      {
+        "version": "1.1.545",
+        "filter_type": "exact",
+        "count": 425,
+        "share_pct": 35.4,
+        "avg_rating": 4.2,
+        "one_star_count": 70,
+        "one_star_pct": 16.5,
+        "replied_count": 41
+      },
+      {
+        "version": "1.1.548",
+        "filter_type": "exact",
+        "count": 212,
+        "share_pct": 17.7,
+        "avg_rating": 4.23,
+        "one_star_count": 37,
+        "one_star_pct": 17.5,
+        "replied_count": 30
+      },
+      {
+        "version": "1.1.544",
+        "filter_type": "exact",
+        "count": 163,
+        "share_pct": 13.6,
+        "avg_rating": 4.29,
+        "one_star_count": 22,
+        "one_star_pct": 13.5,
+        "replied_count": 17
+      },
+      {
+        "version": "1.1.541",
+        "filter_type": "exact",
+        "count": 22,
+        "share_pct": 1.8,
+        "avg_rating": 4.23,
+        "one_star_count": 3,
+        "one_star_pct": 13.6,
+        "replied_count": 3
+      },
+      {
+        "version": "1.1.539",
+        "filter_type": "exact",
+        "count": 19,
+        "share_pct": 1.6,
+        "avg_rating": 4.74,
+        "one_star_count": 1,
+        "one_star_pct": 5.3,
+        "replied_count": 3
+      },
+      {
+        "version": "1.1.538",
+        "filter_type": "exact",
+        "count": 10,
+        "share_pct": 0.8,
+        "avg_rating": 4.5,
+        "one_star_count": 1,
+        "one_star_pct": 10.0,
+        "replied_count": 0
+      },
+      {
+        "version": "1.1.537",
+        "filter_type": "exact",
+        "count": 8,
+        "share_pct": 0.7,
+        "avg_rating": 4.88,
+        "one_star_count": 0,
+        "one_star_pct": 0.0,
+        "replied_count": 0
+      },
+      {
+        "version": "1.1.531",
+        "filter_type": "exact",
+        "count": 5,
+        "share_pct": 0.4,
+        "avg_rating": 4.0,
+        "one_star_count": 1,
+        "one_star_pct": 20.0,
+        "replied_count": 0
+      },
+      {
+        "version": "Other versions (27 versions combined)",
+        "filter_type": "other_versions",
+        "other_version_list": [
+          "1.1.534",
+          "1.1.530",
+          "1.1.551",
+          "1.1.523",
+          "1.1.515",
+          "1.1.522",
+          "1.1.241",
+          "1.1.512",
+          "1.1.446",
+          "1.1.272",
+          "1.1.262",
+          "1.1.359",
+          "1.1.316",
+          "1.1.547",
+          "1.1.366",
+          "1.1.398",
+          "1.1.406",
+          "1.1.353",
+          "1.1.460",
+          "1.1.336",
+          "1.1.509",
+          "1.1.439",
+          "1.1.526",
+          "1.1.244",
+          "1.1.402",
+          "1.1.479",
+          "1.1.311"
+        ],
+        "count": 40,
+        "share_pct": 3.3,
+        "avg_rating": 3.73,
+        "one_star_count": 11,
+        "one_star_pct": 27.5,
+        "replied_count": 5
+      },
+      {
+        "version": "Unattributed (no version shown on Play Store)",
+        "filter_type": "unattributed",
+        "count": 296,
+        "share_pct": 24.7,
+        "avg_rating": 3.28,
+        "one_star_count": 120,
+        "one_star_pct": 40.5,
+        "replied_count": 23
+      }
+    ],
+    "total_count": 1200
+  },
+  "review_themes": {
+    "f1320682-bcd0-4761-91a3-cf783f0abc99": [],
+    "6998b85c-fbbe-44f9-a4ce-c26742dc569a": [
+      "ai_generic_fake"
+    ],
+    "d1c58095-b6fd-46d6-97d2-e5ab7adf4b27": [],
+    "71df92d3-f831-44d6-a114-8a3618ff7b2a": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "058b0c48-d557-4cac-ae9f-d66f4835fc1d": [
+      "availability_support_bugs"
+    ],
+    "dc5e2a31-6ded-442f-8cf9-57e4d431035d": [
+      "wallet_billing_refund"
+    ],
+    "28e40f6e-2427-4b35-a479-a8fb6f5e3842": [],
+    "11d55951-78e3-400a-90c7-e4bcc7f2885e": [
+      "remedy_package_upsell"
+    ],
+    "699323b5-5be8-4e12-9035-e6918b9097b3": [],
+    "cbd73dd8-7a3e-45d0-ad20-60955aaef426": [],
+    "e045f511-d814-4112-b942-c43b4abcecf0": [
+      "wallet_billing_refund"
+    ],
+    "7d751eae-a5b7-4b26-92fd-d49ca6c15a0c": [],
+    "010c0b77-8b33-4773-877b-124df36f850b": [],
+    "10c0f881-8721-4cde-9d5b-684df3ab20a2": [],
+    "ff112002-148c-499d-8efb-d819d358bf64": [],
+    "b4b477e1-f8ca-467b-b31e-7406d197ba9c": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "65d71bc9-e170-4352-8de8-135c41174f76": [],
+    "93e29c50-c194-4b92-b57a-97ca9a3ce5e4": [],
+    "73e73e79-a5c0-45b2-bbb2-54e979211a95": [],
+    "ddf504aa-dd69-4268-91bd-9aef5dd23111": [],
+    "fb4ac849-30e2-4e71-89eb-bbc1b657abab": [
+      "availability_support_bugs"
+    ],
+    "eff07fc0-8f79-4b3d-b974-44095fba6ed6": [],
+    "9bbbc89f-f4aa-4ffd-a386-a49ddbcc9780": [],
+    "957d753f-9fe6-47d1-a9f9-750163d83658": [],
+    "dce6ad34-432b-4ba3-9875-7ca94a7a005f": [],
+    "59bbc04b-25e8-47f8-a443-39b88abb33fb": [
+      "ai_generic_fake"
+    ],
+    "974e4b5c-6674-4a61-9959-04b5b4e728b1": [],
+    "238c1c2b-6a39-49bd-9e7b-c92073a6b9bd": [
+      "remedy_package_upsell"
+    ],
+    "8a522eb9-91df-49fb-b600-56e2425e9b61": [],
+    "acb10cc9-b6d2-418e-8f2f-57337e7e0590": [
+      "ai_generic_fake"
+    ],
+    "a80cff3c-6088-4f3a-922e-fdc3e29aa924": [],
+    "90326d64-0d6c-4542-a816-78b48a88c60d": [],
+    "bdbfea59-ae6c-4984-86d6-0d1812ccb583": [
+      "wallet_billing_refund",
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "bc30aa1f-c518-4241-8f97-161e9a0ec8aa": [],
+    "8f1735a5-0e9f-43ef-80c2-d3ed07e9e28e": [],
+    "96191ecb-8c5d-407b-96fd-77674903c877": [],
+    "7f243efc-438e-437b-92b3-56299342343f": [],
+    "0e34d138-336f-4440-b4a0-c36f023b112c": [],
+    "eda4ec31-44f7-4071-a623-0162748da1db": [
+      "ai_generic_fake"
+    ],
+    "c481eaaa-f839-4e74-81d4-fb8358dd895b": [],
+    "7ab7eb50-ae1b-432c-82a2-de9285521786": [],
+    "5bb78751-f378-4340-8a95-0f58c55e91cb": [
+      "wallet_billing_refund"
+    ],
+    "be51013b-b595-4817-8ee4-1058050adbc4": [],
+    "7d4eef03-19bf-426a-a42c-b14f7f875415": [],
+    "a292c8b3-7290-4135-ae88-684ed7d10f18": [],
+    "8560cab6-2b25-4c45-be27-95c3143c10c9": [],
+    "6f3ab4ab-4e1a-49cf-ad6e-263d7c5c7e7a": [],
+    "c43dbe9f-132a-42b2-ab38-bc3704614015": [],
+    "73446490-3735-43af-b528-3e00b387aa93": [],
+    "fb9b69a6-ca2a-441e-8d82-ac9d42941787": [
+      "free_chat_timer"
+    ],
+    "86b6123c-4ce4-4d2b-a83f-4cdf52c32a51": [],
+    "f5765c47-232f-424f-9fb3-6a6e74cf8150": [],
+    "b579a0d7-e9d5-4bfd-aa44-ce9666a226df": [],
+    "690b6671-6418-4b96-aa8c-1055ace57dc0": [
+      "ai_generic_fake"
+    ],
+    "a073d3df-a906-4e83-8a83-3379a86e47b2": [],
+    "f2466095-ab51-48fc-81af-2d8149fb437b": [],
+    "aead313c-d89d-4d97-a22a-18850d8ca864": [],
+    "2b73c77d-e5c5-4731-8ded-4518696b9893": [
+      "ai_generic_fake"
+    ],
+    "af2e1516-c109-4260-a22d-d63d6ef965c3": [
+      "wallet_billing_refund"
+    ],
+    "dae5fcf5-42cf-4fab-8929-f20b8b04d8f2": [],
+    "a7473f8c-770c-4ca9-b49d-5856e6bd3968": [],
+    "cf4e0d35-c1df-4201-8a2b-882f58a5d0c9": [],
+    "2831b14e-884e-496c-b861-b10c631f94e2": [
+      "ai_generic_fake"
+    ],
+    "ce910351-847f-4aa6-aecb-b8d6bf4068af": [
+      "ai_generic_fake"
+    ],
+    "5c8b3f15-a099-49e8-984e-be33017df16c": [
+      "remedy_package_upsell"
+    ],
+    "2d0f61f7-f35d-462c-ba83-99260fdf276c": [
+      "availability_support_bugs"
+    ],
+    "a88d177f-1f17-4bad-83d7-7c3a2e424374": [
+      "ai_generic_fake"
+    ],
+    "05e3e3b3-ba46-4202-b258-1ee300b094b3": [
+      "availability_support_bugs"
+    ],
+    "0c828b03-9293-4536-8d1c-c59ad5d608c3": [],
+    "aa4be22a-2604-4cbd-aaf6-8c5509be5043": [],
+    "fcd0d313-d05a-4f69-a16a-fccfb0c7a8ac": [],
+    "9b02a0f0-f884-4c32-a625-21c69d333f8c": [],
+    "52d0c0bf-3f27-4d90-9818-56563e921e2e": [],
+    "3d2c1cb4-de87-45d1-b163-ce4b84c868b9": [],
+    "f50d5500-1e8b-4000-a943-ade40c14b7e9": [],
+    "f9344866-881e-448e-b7b1-47bc73ed9e29": [],
+    "4e8a99f8-53e2-4842-a416-c3a12c25d163": [],
+    "917b2dbe-810c-464e-9958-4e2ae5af47e3": [
+      "ai_generic_fake"
+    ],
+    "64805954-bf6d-4d24-b211-319b6f3540f9": [
+      "wallet_billing_refund",
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "6a7603b0-0b5c-4921-8b62-46cb16519c9f": [],
+    "5c5d77c7-2430-4808-b30a-82ff75170dce": [],
+    "3b3e0846-87c9-4468-9e67-9bbc33449152": [],
+    "9a9d8e0f-6e83-42b1-b6d3-41ac1891179b": [],
+    "85202e21-6808-4625-809a-da5799c87afa": [],
+    "a93a69cc-dd3d-4f14-9d7f-e6f0b4a645f7": [
+      "ai_generic_fake",
+      "remedy_package_upsell"
+    ],
+    "7f83831a-d820-4e17-9743-fa0c812c7f48": [
+      "wallet_billing_refund"
+    ],
+    "0d66b1e6-b06a-4689-b2ba-16aca220b974": [],
+    "931f757c-5063-4309-a1b8-ae6703db5c31": [],
+    "1ad96cb4-9c33-473f-b1ad-6e180ba76052": [],
+    "7aaeffac-1f21-4b59-8758-07113baf744f": [],
+    "00a7fee9-a6f0-495d-980f-d353c5607961": [],
+    "b2c67724-6626-4d2a-8c1f-ef51d7e1178e": [],
+    "f8b780ae-c409-4b93-8da3-eb0c662e26cd": [],
+    "64836e9d-a062-4d40-9c6f-703f24919678": [],
+    "660c0068-7516-4e87-b4c0-8e2ea733ad29": [],
+    "45ce4cf4-fb62-40c3-8f68-6bcbf0856275": [],
+    "1472809c-e5a8-468f-bc65-177a52788ba9": [],
+    "c1c7efcd-0846-41cb-b7c1-487afb8652dd": [],
+    "4b309c80-259a-419f-b6b9-a39ba2ea4002": [],
+    "d1c82cc9-d9b0-4528-9f84-5c1e02373ae3": [],
+    "276aecbd-cf93-4464-a25b-123a5b40fff1": [],
+    "70722374-afbe-49b5-b370-edd4e6ae08d3": [],
+    "2e96af14-81b1-4e7a-b706-7dac64820152": [],
+    "6eaa480c-2c3d-4fce-adf0-d2174b261839": [],
+    "69e90ae2-61cf-42fd-94c0-1a98bf7fdea2": [],
+    "204c2c78-4fb8-42a8-85d6-6be540178c9e": [],
+    "37da090a-4d96-4486-a669-98b392f4bba4": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "62c17b84-c4f8-4327-afa4-fd5b9fc0e2c0": [
+      "wallet_billing_refund",
+      "availability_support_bugs"
+    ],
+    "4dd7acce-27c1-43d3-a3ae-e04537832d0f": [],
+    "a46bf38e-02b5-4de2-a398-b200fdca7d4e": [],
+    "14698722-e22d-4e36-9aa3-6ba53aad1b85": [],
+    "617acc55-e5da-46a8-bb3f-3a15dec97b37": [
+      "wallet_billing_refund"
+    ],
+    "5016eebb-6969-4608-9f39-1bef80db6740": [],
+    "2c2a940c-d438-465a-a5a0-207f268273b1": [],
+    "5c23eee6-0aa7-40c8-b641-d9f9530a9a6a": [],
+    "b62e1fac-2e25-4ee9-89fc-a35157ea5607": [
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "367f54f1-1b43-4c5c-92cb-4bdee26b2320": [],
+    "8da0bc25-d127-40fc-b618-07a2fb15101e": [],
+    "76a09570-c0dc-4313-96f6-6e7571cde775": [
+      "free_chat_timer"
+    ],
+    "e041e9cf-efde-4c1b-84b6-e8f7b8fa8e36": [],
+    "261a01d5-3ac9-4c49-a4d2-6966c414c562": [
+      "ai_generic_fake"
+    ],
+    "edfbe568-a2ab-4fae-bc23-c9359d5ba6d8": [],
+    "fc6d282b-58e4-414c-b745-f41b3922cf62": [],
+    "b8d5eaaf-1b30-4446-ad9a-5f716b222252": [],
+    "8ae3199d-a099-47b1-8af6-49ed3e0b09d9": [],
+    "1fa31291-d26a-4164-a9ec-2216776fc3f7": [],
+    "c99e4e81-78be-4647-8105-2ea14aefd1b1": [],
+    "dd68e268-c649-4c55-a403-15bac996f1dc": [],
+    "9de88fac-d07e-4026-a880-725d78df0ce4": [
+      "ai_generic_fake",
+      "availability_support_bugs"
+    ],
+    "28f63bf2-775c-45a8-9129-176bf34f4f17": [],
+    "cbf7e1d3-6f02-46bd-95e5-ab16c03277d5": [
+      "wallet_billing_refund"
+    ],
+    "557ee2b9-f773-4b57-8ab1-9cbce4abcfd3": [],
+    "e29b8d76-ef67-4974-a377-d6568fb48091": [
+      "ai_generic_fake"
+    ],
+    "d9a29f86-4039-42c5-bd5c-517402fd3a7c": [
+      "wallet_billing_refund"
+    ],
+    "8d4335a8-dfdb-4309-abc1-a5da9cf71bde": [],
+    "d09fa92c-8b7a-4a42-a605-cef6ef944a93": [],
+    "3819a9d8-c084-4747-8445-923acb8aaa52": [],
+    "2ae96eea-334e-47d6-9a44-6c35af1e48ad": [],
+    "56e5b444-ef21-4c41-8ca7-02915c0a5029": [],
+    "0b136c12-2efe-4aca-9cfa-95af632221e9": [
+      "wallet_billing_refund"
+    ],
+    "04ddc6be-6cd1-4e6c-9f7c-edbe951c6f5b": [],
+    "78ea9f62-475f-4599-8bc4-ddd1d6b21983": [],
+    "dd399d4c-43e8-4fdf-97a5-17340e75fa9e": [],
+    "f916d00a-c774-4792-b326-4682c273c782": [
+      "ai_generic_fake"
+    ],
+    "45b75fd2-2c76-4ead-a10e-72d13afb73cd": [],
+    "6b6e6d96-a6d1-466c-a393-4fe05bcf0fb9": [],
+    "ac5350d9-d5f6-414f-8b43-cea7457d1541": [],
+    "eaec85d3-b7e7-4a84-84af-5c9d6f981dbf": [],
+    "8dfa9d01-1004-44fa-9e9c-25d4f5705940": [
+      "wallet_billing_refund"
+    ],
+    "cb857838-a9cf-4f59-b14e-051ac62751f6": [
+      "ai_generic_fake"
+    ],
+    "646c7354-a33f-4b2f-91de-70be986edc66": [],
+    "402d1660-1ee7-4c8d-a05c-414c8d28c34c": [],
+    "e9577483-7760-497a-8e37-3be99e929c51": [],
+    "c825b246-189f-4c6e-9b74-493bd4f97e31": [],
+    "0bccd872-2051-4438-bf3e-b14ec5f0bd72": [
+      "wallet_billing_refund"
+    ],
+    "e97fe41b-4e3c-4975-a036-7ed3cfd20dc6": [],
+    "e21f7279-590f-456f-b3b9-860afdf3af1b": [],
+    "4b8440ec-9fab-405b-a5c4-54a7d596b10c": [],
+    "75b2aa82-2dbb-4f37-b976-f222f4a54830": [],
+    "8ee935d9-423f-4a5e-9d5b-1f8403c075ee": [],
+    "a431d959-bebc-433c-986f-0a924832a290": [],
+    "60fb1fa5-f657-4546-86d7-2e757daa3d5d": [],
+    "076e2a9b-6440-41fc-84ea-f6c6713e695b": [
+      "free_chat_timer"
+    ],
+    "dfed63f7-8911-4eef-aa74-ca565624bb1a": [],
+    "4d8afa72-3a0f-49f6-beab-abb667b7a2e8": [
+      "wallet_billing_refund"
+    ],
+    "932c3897-de6d-4103-8c89-93d35e49fa0d": [],
+    "027ba7bf-53d2-430f-9bcf-4f1c2b982acc": [],
+    "3176e10d-d132-4dbe-a001-f300f2faf1a5": [],
+    "333d00d9-f5fd-45d4-a514-d1451aaafcad": [],
+    "4b94f486-7df9-4744-a808-26d5a9e0ce94": [
+      "wallet_billing_refund",
+      "ai_generic_fake",
+      "free_chat_timer",
+      "remedy_package_upsell"
+    ],
+    "fe04f241-61c5-41a7-8c28-3fac1c441fcd": [],
+    "a3407f15-0a74-4d1b-8b67-5111e70be342": [],
+    "55cb84cb-ae66-4a40-b119-6760bcc34bc2": [],
+    "fc607828-9b9e-430c-be2e-a088ecada402": [],
+    "67e4a747-9aa1-4cb3-9caf-2bb9a7b8433d": [
+      "ai_generic_fake"
+    ],
+    "887a790e-4c32-421a-94ae-1ce8b19ccb89": [],
+    "91e2ca8d-f8f9-4229-a133-889921bda9e7": [
+      "ai_generic_fake"
+    ],
+    "d5313571-6e09-47cf-9cb5-7a9bdfec5741": [
+      "wallet_billing_refund"
+    ],
+    "9844a18c-3773-4934-8f6d-6f5af47cdf0e": [],
+    "03d4847d-d564-49e5-ab72-d96a3b35f5e6": [],
+    "919db348-38d3-45f5-96a4-4d15a8d712ba": [],
+    "4d06fa0e-76ab-48e6-93dc-b7a4135a0fb3": [],
+    "c21c27d9-237d-43a7-9b78-3eec233f91a5": [],
+    "f9cd9018-0623-4758-a037-9ffec460fbc4": [
+      "ai_generic_fake"
+    ],
+    "bc8a503c-1642-433b-b482-67870ebb474c": [
+      "ai_generic_fake"
+    ],
+    "a3121b02-a932-455b-a51f-51e8382672c9": [
+      "wallet_billing_refund"
+    ],
+    "a49541a6-f809-40a8-993d-424bbd7841da": [],
+    "6082306a-255d-4ec4-9ce2-16a267319afa": [],
+    "87e54e53-c302-4101-957a-616cf1a7c810": [],
+    "221eb6e3-b0ee-4ee7-81a1-b851afe8d382": [],
+    "9a3a3228-01b2-41a9-9c42-cf297f9755b1": [],
+    "386eda1b-05d7-413d-a354-b69bab8d4193": [],
+    "af6c37a3-44db-4a73-817a-08908b9145b3": [
+      "free_chat_timer"
+    ],
+    "6e6219f4-5c93-4813-a963-e193243074f9": [],
+    "7d55b010-ab72-453a-bbb9-6263b2c85567": [],
+    "5c32d98e-512d-4db1-9bc2-79ccc8a54063": [],
+    "e0d7c2cb-6af8-4505-aba4-7ad208504929": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "3135e081-4040-436c-a0a6-fbcf52ace5e0": [
+      "ai_generic_fake"
+    ],
+    "12618a6c-92a1-4ce1-837e-e9123dbaab7b": [],
+    "32e93570-4fbf-447a-88b7-a0476f952934": [],
+    "11b8a886-6f00-494b-b013-3ef281fae966": [],
+    "35313a2b-1985-40a8-a25a-e012d66facf7": [],
+    "054d17d0-da7f-48ff-8d0f-95579fdda4d9": [],
+    "162f51c8-c0d1-4d75-8b0d-93b5157590f4": [],
+    "a04de409-9eea-4dc0-aec4-f8d6fe0377e4": [],
+    "552c2540-a98c-4c83-af2a-00d62a5818eb": [],
+    "1bf4b6a4-6194-42ef-b59c-c9aac7c725de": [],
+    "92ad4e7e-ab58-4212-9242-416c343d4973": [],
+    "653cac09-bbbd-40c6-86ef-8504e7aa228f": [],
+    "b44645b1-3b79-40df-bbb0-0694e53e8eea": [],
+    "db5d27a9-1591-4c1e-a355-eee4121104b9": [],
+    "56647129-ea59-4bcb-b8d3-18c0760220f0": [
+      "ai_generic_fake"
+    ],
+    "d265f479-be8a-470e-adff-ad4e733116d3": [],
+    "0eb0033f-bcab-49ab-8fdf-d2490a8e804c": [],
+    "6d859f86-9cca-41d6-9fff-80366ab80d17": [],
+    "d3ebb5cc-d950-4065-b804-0872917846d3": [],
+    "a08fd343-6d24-440d-b06f-af878e50d671": [],
+    "91dab05d-e2c1-4ef9-81c9-a0a33d0e94e1": [],
+    "9ff46997-9cef-4e61-8478-405c1482acaa": [],
+    "3af1b241-7af8-40a6-ba25-bb5cafc50220": [],
+    "c4fa501d-da9e-4312-8931-f48431d982f4": [],
+    "64674c9e-19a1-46ba-8869-5dbe2662ab6c": [],
+    "01cdb4b7-5e9b-41db-98cc-38746ff3df22": [
+      "ai_generic_fake"
+    ],
+    "e5d3893e-a6a2-44c0-9870-b30eec27fd09": [],
+    "56b076d8-1914-453e-878b-d59c24f7b55c": [],
+    "4d4b50ae-6b5e-4782-b80b-d175eb4d853a": [],
+    "2166408b-fbe9-4dec-84da-9d752f3f6557": [
+      "ai_generic_fake"
+    ],
+    "eac086d3-f1e4-4874-a3e4-2b3ce34f4f12": [],
+    "d22250ed-e533-4436-beb0-0318d52df595": [],
+    "ced830d5-d0fe-4f16-b338-919b2401b393": [
+      "wallet_billing_refund"
+    ],
+    "f53ba3d7-3375-451d-9dd2-a03300c745f6": [],
+    "1177a8d0-71fc-4588-a595-1a53fbf0e94e": [],
+    "bbbd7a79-2c44-47a8-bcbe-6842607d5284": [],
+    "fb0de298-4f0a-4e1b-a911-82ca93f20d73": [],
+    "9b4125af-2572-46db-ae5c-61fdc7d25f40": [],
+    "4f63d5cf-cc19-4c6a-a13e-3ca4d3e1d990": [],
+    "f4556e39-55df-40d2-903d-28fa8d77853d": [
+      "ai_generic_fake"
+    ],
+    "ef4e89e3-91f1-4e3d-9be2-eff2574409c9": [
+      "wallet_billing_refund"
+    ],
+    "c49e6aff-e478-4af1-ae49-1e9c3b1d76bf": [],
+    "0a1a816a-1c8d-49a0-b1dd-2d9865f1baec": [],
+    "b1219063-93a2-4747-8a13-a201c070d7bb": [],
+    "9770f866-6b69-40a3-9cfa-9e5bb8ce3b33": [],
+    "911ccdf7-3fca-44a4-b1c2-447ebe9eef3a": [],
+    "3f3eeb85-2d57-4157-bd20-0d3eabf4cd00": [],
+    "ddf1b6bf-84ec-40b8-a452-f97ef68bca59": [],
+    "e127bc17-6afa-40e9-a917-8a90ecbb0f8d": [],
+    "3237010e-6f68-4155-a52a-7ebef40deefe": [],
+    "6d3194d8-b5dd-40f5-8aa5-cd1b9e062bea": [
+      "ai_generic_fake"
+    ],
+    "22f0d5c7-5c68-449e-931e-2f8847f05b69": [],
+    "1f441800-dc7f-4f5e-8f6d-7f75c8ff0283": [],
+    "faf0ef6f-a693-4886-bdea-3ebf0acc09da": [],
+    "d6cfd29d-200b-4b44-9956-bc45e17732b8": [],
+    "b435286d-6b46-47db-8ddc-55b8aa627983": [],
+    "b84bc973-21cc-4a19-ab0b-d3737801f3cf": [],
+    "f7782b5b-dd1a-4edd-92d7-855de3798077": [],
+    "83baf7dd-7fba-4a63-a0cb-548b3cc7a5c8": [],
+    "a6c8d634-8bc5-49ed-8ca4-443966f44ced": [],
+    "db505cc3-178a-4930-ab6e-5837c2370dfa": [],
+    "c8620f89-cfb3-466f-813f-a5836814fa52": [
+      "ai_generic_fake"
+    ],
+    "e8f1d7be-e35e-452d-a672-6df8d6815949": [],
+    "c1eea84c-be90-4807-b17d-c6327b63d84d": [
+      "free_chat_timer"
+    ],
+    "0a0c48ad-b926-4489-aa5b-154242bc1ec3": [
+      "wallet_billing_refund"
+    ],
+    "c42ca190-5e79-42f0-913d-7a6b2e81dfbc": [],
+    "d637aeb1-9448-49ba-a0ac-1c2aa9cb0c5b": [],
+    "a85e15c7-e5e3-4666-80b8-9e17a17cfbd2": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "11ccfc19-bbe6-4787-a2c7-364f64690e6a": [],
+    "3837847e-fa80-4feb-8ac2-96167bf1bca2": [],
+    "19392a9d-a474-4bdd-81d0-47d0180f1eb9": [],
+    "ba92f538-92d0-45bb-a5c9-c09ea9d2d9a2": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "13a64600-42ee-4e79-9481-ebc252b83d04": [],
+    "9256d460-2313-4b04-bd04-b66926acba8f": [],
+    "62b2ecf9-9942-4c88-bd2a-87769ffb1413": [],
+    "2e3df366-78aa-4391-9132-4a6c5d01b0cd": [],
+    "1dab500e-da2a-4b94-a2b3-2f06cb436c80": [
+      "wallet_billing_refund"
+    ],
+    "cec9b958-0fb5-49c7-ba57-bc7b6b6bd341": [
+      "ai_generic_fake",
+      "availability_support_bugs"
+    ],
+    "9364eb1a-9012-44e4-98c4-779c86a3431c": [],
+    "a1996fcc-68cc-433c-a6cc-380e01baf4e5": [],
+    "ea080a60-22ec-4857-9640-cb647e13485d": [
+      "ai_generic_fake"
+    ],
+    "fc24929a-831f-4e28-b65e-7851cdef77d9": [
+      "ai_generic_fake"
+    ],
+    "300023e4-1de0-461f-91cf-5a3063877d19": [
+      "ai_generic_fake"
+    ],
+    "fac00f46-936e-4cd3-b696-13237772c93f": [],
+    "4269c4d2-8434-4798-ab6c-3f38b058199c": [
+      "ai_generic_fake"
+    ],
+    "0779600b-a5ff-4257-971c-329306f458b5": [
+      "ai_generic_fake"
+    ],
+    "42a70a09-db68-4881-8b4b-a9b38b00c80f": [],
+    "085cb886-4741-4180-a2fa-ff39507bc2df": [],
+    "b642cd25-0fdc-4a7e-9e3b-7e2168a3849b": [],
+    "414d5864-4f42-4d9a-8637-cfa41b00f25f": [
+      "ai_generic_fake"
+    ],
+    "ba9dfa35-cecd-4338-b00d-5549d3e1ca78": [],
+    "1be9a677-e1e6-470b-966f-ac8343f183af": [
+      "ai_generic_fake"
+    ],
+    "e4272bba-4cfc-4fe7-a16a-1286271b8e56": [],
+    "43cdd635-9081-4df3-b590-bcc7ca6c747c": [],
+    "e3fbf8ac-b0d6-434b-b8ce-8ec2e846e17c": [],
+    "a4d7a912-62e5-4e98-9f82-d983d56ed3db": [
+      "free_chat_timer"
+    ],
+    "bee9759e-2645-4f69-b86e-2ad9bace72a1": [
+      "free_chat_timer"
+    ],
+    "7706ea98-f6f2-4bee-b1ac-e5e29d5bcae2": [],
+    "9596860b-5c25-4cb2-b505-c658bebef390": [
+      "wallet_billing_refund"
+    ],
+    "b8e93621-10ec-4b65-b3e2-d3b2e072f231": [],
+    "e5fffb87-788d-4665-b33a-431e61f3f14f": [],
+    "da0a3ff5-fcf7-4b2c-9f30-6c78ddefa07e": [
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "55487586-1877-4013-8b61-15b891874477": [],
+    "980c78cc-8cd9-4480-8e60-09f88099552a": [],
+    "7707d88c-8189-4672-a066-dce20dcdf985": [
+      "wallet_billing_refund"
+    ],
+    "1b55969e-d884-48f3-9edd-5cc0090d4382": [],
+    "4820618a-b0ed-4a94-8ebc-a9877e1bf8d2": [],
+    "c028d0a8-5811-4e9a-971f-4c646cd5705b": [
+      "remedy_package_upsell",
+      "availability_support_bugs"
+    ],
+    "ffeb93a2-3318-45b7-a842-b4beb885a1ce": [
+      "availability_support_bugs"
+    ],
+    "7e1aa1f5-7706-44c4-b420-6b3c7118b038": [],
+    "8e3b857b-1bc2-419d-9608-d1952d596215": [],
+    "34ab727b-828d-4661-91b9-3680f562ed3d": [],
+    "517db0d4-acdb-48ce-a2d3-7d1ea141cc7f": [
+      "remedy_package_upsell"
+    ],
+    "77ee8ef7-72aa-4756-bcb9-fe48379f7dce": [
+      "availability_support_bugs"
+    ],
+    "296dfead-7ea4-4caa-9e6b-3a48958e9c6c": [],
+    "ec3c22e5-d524-4511-b1dd-aa0fdecf59a4": [
+      "remedy_package_upsell"
+    ],
+    "394a00de-2655-4260-bd94-e6a0a9181aa3": [],
+    "5d865e38-5aee-4c7d-bb33-0df9eb0dd694": [],
+    "5033944a-0d92-45fa-96b8-2b891d26eff4": [],
+    "95b99a01-c867-4318-9ed1-50a57e7a0820": [],
+    "286d64b6-9505-46de-bd24-0d61e587ce1c": [],
+    "fe84814d-602d-4b76-82e6-551e270d05a9": [],
+    "ae208dac-1bb6-4c21-a0d9-18f7284f86a3": [],
+    "4c900fa6-3056-4960-a61e-79b29d4a3f43": [],
+    "8584df71-3168-411a-bae0-5f5a17c9e8e4": [],
+    "680910d1-df98-4cb0-803e-1ac914c8b49d": [],
+    "4d147e6e-8c03-4285-95fc-57136bdb3bcd": [
+      "wallet_billing_refund"
+    ],
+    "d4754b9f-d73d-4acb-85ae-40eb534f7461": [],
+    "9e05867b-f26e-4c54-ae8c-2d2bfea55195": [],
+    "1d1f36be-7006-4107-854f-8715cdb10c49": [
+      "wallet_billing_refund"
+    ],
+    "069f738e-43bb-4556-bda9-a1b851a1a223": [],
+    "ee6f0555-ca45-4003-be99-03896590f915": [],
+    "8092dc34-466f-4b06-b706-4cf750b0bf01": [],
+    "d4ac4a78-bd02-4368-b010-3bfbbc8c8198": [],
+    "56191f05-2d44-4d8b-a877-385257b4c00e": [
+      "ai_generic_fake"
+    ],
+    "86f3a7b9-aa3f-479f-8095-47f383312d2e": [],
+    "b4c96960-8994-4d47-bfbe-9cc2729929bd": [],
+    "050c5d67-21b4-471c-82c2-58f12a9b5da0": [],
+    "eef15b7c-a417-48f0-a5e1-e0122afdb487": [
+      "ai_generic_fake"
+    ],
+    "89edbca9-d6de-47ce-8024-3dcbd70c80b5": [],
+    "e5911875-a6ae-492a-b1a8-76c626feff10": [],
+    "426aeb1f-7373-43a5-ab70-6e60ef17c32d": [
+      "ai_generic_fake"
+    ],
+    "bf864263-6ab0-4900-95f0-53dab02e473c": [],
+    "3c26bf9c-089e-4098-a8eb-b93050385a13": [],
+    "df3fdd28-d21f-4167-8150-ac5eb7d6e711": [],
+    "cdd65c7d-39dd-4ca8-892a-8b49bad7ef8a": [],
+    "0da2fb1f-390b-4091-ac74-0113b448371a": [],
+    "2e424a28-1248-4b38-a2cc-9064cd9235ff": [],
+    "1f2222eb-0d80-443c-9735-1542fb7de46a": [
+      "ai_generic_fake"
+    ],
+    "e2323716-e5b1-494e-8465-7083409a1479": [],
+    "36c01c24-75e5-4f90-952b-333b4cd8a595": [],
+    "9644ad1e-02a3-4d43-bad8-f2ccbbe6ac89": [],
+    "6deab94a-7667-4eb0-8093-3f6cdf500279": [],
+    "8ec6affd-94e4-493d-863d-f96576da078b": [
+      "wallet_billing_refund"
+    ],
+    "a57564ed-d928-4303-aec3-eb598355287c": [],
+    "dfc8c491-2c97-4ceb-967b-381e95d88953": [
+      "ai_generic_fake"
+    ],
+    "12bc134a-73d4-468f-8701-5aeb0a3742a0": [
+      "ai_generic_fake"
+    ],
+    "983e8ad7-0e4d-4477-b20a-19963fc54dfb": [
+      "wallet_billing_refund"
+    ],
+    "cfab0c84-d7fe-4eed-a6dd-1d55d84c6499": [],
+    "ce6c4dac-b680-46b1-9722-42cfd8b558ea": [],
+    "4a1c623a-5248-4e6f-8bbd-da4536996ae7": [],
+    "9d72587e-f455-4b96-a8d2-7aeea4221302": [],
+    "3d818889-8a2f-4af9-a7bb-5c11cb3d2732": [
+      "wallet_billing_refund",
+      "remedy_package_upsell"
+    ],
+    "ccfedcd4-528a-4a2a-afa7-e3e08109bb85": [],
+    "7c4afef7-82ed-485c-abb6-1a1a5cdcbb50": [],
+    "d6fb4d26-a24f-4b7e-9855-ca63dfa5181b": [],
+    "18e6ad94-b3e4-47f6-b1d1-f8726b2012a7": [
+      "wallet_billing_refund"
+    ],
+    "27050de8-f233-4a28-9799-3bb24ecd5d77": [],
+    "baba6dc8-7123-4299-90cb-f8b0c70f781d": [],
+    "414de90e-1a99-4270-8294-68b8e825495a": [
+      "wallet_billing_refund"
+    ],
+    "bc18cd9c-4902-45e7-8f45-f4b98db8df1d": [],
+    "9f230f91-8c12-4bc7-9c8e-71d81ad30716": [
+      "wallet_billing_refund"
+    ],
+    "11e2fd87-8cf1-492a-bb24-bc6c75c7c0f3": [],
+    "8d350da9-2d27-4e28-961e-db05449051dd": [],
+    "52523f6e-1b2d-48eb-a11c-7a73b43f5881": [],
+    "1c3c58ef-2e13-47d9-8025-7e34df4894e1": [
+      "wallet_billing_refund"
+    ],
+    "b3a136ba-c96a-4f79-8a25-17f4d94d3dc8": [],
+    "34fb5734-005e-4865-854a-ef9a8310d10d": [],
+    "ce3bef0a-8fd7-4c47-86f1-da12a03d74b2": [],
+    "bcfacbd1-f245-45a1-9cd1-b86fdfe88428": [
+      "wallet_billing_refund",
+      "remedy_package_upsell"
+    ],
+    "16c75459-8157-495a-9004-b69ec7b78157": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "347c13fa-26b9-4878-9a54-68deb3bec7bf": [
+      "ai_generic_fake"
+    ],
+    "cf33a917-c338-4cc1-ad4e-3288557fe4f1": [],
+    "1f571c89-a3d9-44fc-955e-be9e48414174": [],
+    "95407fcc-e4bc-4050-937f-28ca2018b1c1": [],
+    "5a330e6e-a322-4d17-a35b-79ac16b4624b": [],
+    "599bc776-f2d3-482f-b149-aa22383ea259": [],
+    "780f406b-516e-44d3-a10a-281d98fcffb9": [
+      "ai_generic_fake"
+    ],
+    "b6c2c6a2-0b52-4895-b9f5-8ba73537b3e9": [],
+    "fa3c7b9c-ed12-4299-8f92-dc5c9010016c": [
+      "ai_generic_fake",
+      "free_chat_timer",
+      "remedy_package_upsell"
+    ],
+    "8433a188-6807-4a89-bc8d-bff3a78df4c1": [
+      "ai_generic_fake"
+    ],
+    "d9f84e63-33fd-4bd0-bc77-a2ae9c583c97": [
+      "ai_generic_fake"
+    ],
+    "0486a2f4-aa3c-46a4-bc04-147997c29e0b": [
+      "availability_support_bugs"
+    ],
+    "f150e1b2-3c41-43ce-8c52-850671e3b3fc": [],
+    "633f3611-a6f6-408f-9d78-5f5f54b9d7ff": [
+      "ai_generic_fake"
+    ],
+    "7c16cda7-f402-4dc8-965c-e6058174de0d": [
+      "ai_generic_fake"
+    ],
+    "d7d6d6e6-16f3-46b0-911b-0724311e477f": [
+      "wallet_billing_refund"
+    ],
+    "966fdbce-df1d-4c85-a7d2-809e3a4583ce": [],
+    "7c2e810a-83f4-43b0-9127-8f0b21fd4f2b": [],
+    "2d8069b5-faef-4d4c-ac5e-25610e1fe1ef": [],
+    "3eb5883b-0ef0-4103-8e34-a66da925cd10": [],
+    "06e14969-47b0-4a64-89d5-4ad8bf2aa4fc": [
+      "wallet_billing_refund"
+    ],
+    "07cef9c9-3ee2-4e60-9548-ae34f44dd897": [],
+    "2201ce86-846b-4498-9748-12b2f87ee2ae": [],
+    "77ad8d1a-28c5-451a-ab26-02be0e207664": [],
+    "43708bc3-2d9f-422e-a7c6-33c08b3f85ee": [
+      "ai_generic_fake"
+    ],
+    "f9cd83c5-8aab-4026-bbb0-36fa4101905b": [],
+    "941049c9-edae-4ac7-a4ec-6d7bbc4f7bdb": [],
+    "23e08454-3ed9-44c9-8e09-f07191167411": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "0bb83848-b6d4-4df8-83b7-c809b8ca0ce8": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "0afc94ad-d495-4770-a956-474c0d49a6a6": [],
+    "11a2ba8a-4ebd-4b57-b7a1-b22069263d99": [
+      "wallet_billing_refund",
+      "availability_support_bugs"
+    ],
+    "d3ba0256-4fb4-4b95-8a04-243c8d23979a": [],
+    "0ec38d4d-7e79-4fbf-b546-b0e59a7eca9d": [],
+    "c1139402-813c-4262-94a1-25a3d231d761": [],
+    "4d27e32b-1d55-4d20-baac-b0b316425bf7": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "87d02faf-5fd9-42c0-aa65-6c71d8fa391f": [],
+    "db2401bc-b9c2-4a00-861b-b4c6fa1c2a1b": [],
+    "bff879f8-195b-4ebf-b1a0-391ccfa15534": [
+      "wallet_billing_refund"
+    ],
+    "ca696f76-f0da-4989-b139-73bf127f3bb1": [
+      "wallet_billing_refund"
+    ],
+    "d1a883e3-5fc0-446b-af8d-a51225eeba02": [],
+    "4a692216-5c79-4035-a5d9-80656000832b": [],
+    "46af5c35-cf5f-4abc-8ec0-7f98126a727c": [],
+    "145e358a-c587-4737-b565-01ffa7d10055": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "e686652e-a35a-4a62-a9de-2e6f067da212": [],
+    "a0987de6-9dde-4d38-b700-4ad42dc2583a": [],
+    "cc92f7c7-6746-4c4e-bece-6091e1efe150": [],
+    "1db5a3ab-a307-4efc-b5f9-581b5de338b0": [],
+    "bc6f032c-54a9-4a7a-940c-7538bc3a6e27": [],
+    "9e108a21-dca0-450b-92fe-a767cb2ff25f": [],
+    "457f9b59-79bc-424d-ac89-0d6d9fa35476": [
+      "wallet_billing_refund"
+    ],
+    "3dd29bd9-f6fa-4d5b-87c4-0dfa1b1fb900": [
+      "ai_generic_fake"
+    ],
+    "714f2f71-23c4-4a7c-898a-3f131dfccf85": [],
+    "b00298c7-6942-4d45-8edd-78f7936ee5a6": [],
+    "162fab3a-8bfb-4317-a5b9-de08282b01ec": [],
+    "8b0100b8-4a55-4be2-bbed-55c68143125a": [
+      "ai_generic_fake"
+    ],
+    "075331a3-c564-4ed4-9c73-98639f417933": [],
+    "f1605948-7a92-4fea-87cd-7148c2c4827a": [],
+    "236ceb3e-dd4d-48f1-9259-47e5471e0df0": [],
+    "bf2b87a5-9574-4835-85c6-73f9bf8c2eaf": [],
+    "14687fbb-164b-4282-8816-21423716064c": [
+      "wallet_billing_refund"
+    ],
+    "e43ad690-b6d5-4c39-906e-deaaade16f3e": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "3bd30ddd-8e91-4179-936a-839b8c82c5d4": [],
+    "8b1a118a-521b-4367-afe0-7f4bbf6c417a": [],
+    "7c46f04b-239d-4872-8cd6-6a6079ae1245": [],
+    "98f4cf71-dbef-42c5-80a6-9c5884cd3389": [],
+    "4c41dbca-8893-4bdd-a946-9291bda2d0c9": [],
+    "e9004ad3-3cef-428c-9a94-bd5c6e12fee9": [
+      "wallet_billing_refund"
+    ],
+    "b641061f-dc68-4062-bf56-c756d8ba4258": [],
+    "4da2866e-4107-49bf-b934-2521d2cb998c": [],
+    "936dc5e4-40fb-4700-91ae-aa79f443fda2": [],
+    "ba44b6bb-f348-4106-b537-888d27e0f03c": [],
+    "e3086a7b-7a48-4fdc-8ca2-3871cd934822": [],
+    "d71afd5c-47fe-466c-b5da-f3644dab5509": [],
+    "913b38ba-4a25-4e10-b5e8-594f5c51cd33": [],
+    "27d13544-d561-4044-a15e-ce8e4fdde527": [],
+    "b0d7d4c7-0653-4ef2-bf7d-ce25ab8f6cf7": [],
+    "cab01845-5ef2-4a74-be6f-5c956a09fbb3": [],
+    "91d05664-56f2-4616-9103-7feab649f3b7": [],
+    "75a94ba7-08bf-4fc8-a251-c3b59324b87d": [],
+    "bfef3ebd-b40f-4ca6-b701-15bcef65475a": [],
+    "197a7cec-e671-452b-9990-c96173dabad5": [],
+    "41b808db-d6ba-44a9-ba6f-707af43692d5": [],
+    "ecdb3de9-3ac5-45cc-814f-f67856ed899c": [],
+    "f0acf375-9ac5-4ca5-9e6d-52027c683000": [],
+    "60b6dee7-dbbd-461f-a57e-a9f73b9d000c": [],
+    "735a5013-928f-4eb5-bc9d-73acd5a8dac9": [],
+    "145c262b-362c-45b9-a2f1-953df397b080": [
+      "wallet_billing_refund",
+      "remedy_package_upsell",
+      "availability_support_bugs"
+    ],
+    "1d920d7e-39ab-49e7-bc8a-2bbe0173da1d": [],
+    "72eee70c-169f-4fc9-80e2-43bc22582e58": [],
+    "da444314-869c-4613-9ae2-eff2cd1f9d7a": [],
+    "a7d48a75-8f5e-468b-aa9d-10d3a47c3643": [],
+    "4c580bbe-f543-4d2a-ba89-f4cf87c0b551": [],
+    "05235773-e448-4838-b0d5-e49816b2afb8": [],
+    "10af193f-e95b-4f42-bc67-968c0087e652": [],
+    "b5b5adf1-4d75-4b31-9405-7c77ff509b57": [],
+    "6b5d83f7-f2f8-45d4-81bd-67bf13dc67fa": [],
+    "66c5e19d-6587-4948-be26-6e797c77f22d": [],
+    "c1ee7068-84be-4aec-84b9-4791d6b4cd53": [],
+    "13ba869a-b5ab-4b96-9559-f5650291ca10": [],
+    "154ff9d2-32d8-4f62-b20f-777bc8771b2e": [],
+    "a6173b56-966f-4adb-ac1c-1a76558b5a9a": [],
+    "0f344311-81cb-4eb0-b44b-9924dd1583d3": [],
+    "22ce6e81-958f-4ff7-beee-1fb6a2380ff1": [],
+    "6a1a9d3a-c6bf-4132-a075-9053a52ce516": [],
+    "907da768-a0a3-4eab-a069-833f2542e655": [],
+    "2cef005f-2a1d-4866-bd56-26e104e95954": [],
+    "7c810c7a-7e09-4957-a4aa-bc51d339b2db": [],
+    "bae34b86-5146-44ef-b29d-1e278bd04486": [],
+    "d17423a8-4c94-44eb-9b0f-6c6b7076d99e": [],
+    "b1c779e3-504b-4a30-8251-09adf5c4c048": [],
+    "0043ff72-d7dd-44c9-80eb-dfc64d90db27": [],
+    "b196050c-a479-4e15-b357-d7c4bda6b9c3": [],
+    "1c94a1aa-f401-4de9-be75-80139a621b6b": [],
+    "77ace386-e50f-48c1-a255-6e1e177912f9": [],
+    "211f6b9d-55d7-4365-9ae5-6cb235b5d7de": [],
+    "26cee3a9-e5b8-4f3c-a859-12fe4ea89efd": [],
+    "83a21ad7-88a2-4aeb-9bd5-f266eb9b48c2": [
+      "ai_generic_fake"
+    ],
+    "eae63084-8a3f-4b65-82df-56647cfdf489": [],
+    "415ca68d-eb59-4ecb-9a37-6f53c4154136": [],
+    "3b598d3e-4f47-422d-bd6e-ebaa98511391": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "4777b16e-e652-43ed-8785-8eb82f07069c": [],
+    "7f6855af-9580-4521-8ebd-27a08a5ddf62": [],
+    "ca09d07b-8fcc-4e04-8d53-bb3c9bf2cc3b": [],
+    "85e384b9-58ad-45b7-97bd-b3352036b000": [],
+    "01f1fcc0-d8db-4867-9e83-140753e6402d": [],
+    "9f4447ea-01d7-44e7-9d78-a5ea1ab21023": [],
+    "761dd093-d8ed-4ee4-aef6-e8a255913a3f": [],
+    "2634b4ea-e4df-45b4-9ddc-6e463d6f713e": [],
+    "f1979036-e6d3-4c2b-aad0-9ebb9f9f3f8b": [],
+    "b579b6c7-6ddc-426e-99df-304721d3d5e9": [],
+    "79768e51-3451-465c-92b1-d864368da884": [],
+    "b5f095f4-92ff-45ee-90bd-9ccf5a18ffaf": [],
+    "052169bf-4e5e-4688-83de-949f252f213b": [],
+    "b8b11b35-0339-4a56-84c1-a3a672272e4e": [],
+    "c8cb0a3a-b681-4064-89e7-bca37e99bbbb": [],
+    "e974a04b-c802-42f2-bbe6-66c4b6a78432": [],
+    "b18c27d5-b329-4f26-acbf-df46fc9ae646": [],
+    "e487ef6e-1247-45aa-acb2-80a218cd8b3b": [],
+    "4a0c7026-94b9-40ab-878f-32a93d7068ad": [],
+    "37902b8f-056c-41c7-ab79-828bb5990dcf": [],
+    "a32a84cf-0415-4b7b-8f2d-20037213fbe1": [],
+    "b7fc3c79-0b99-4f8a-9952-558304060b58": [],
+    "e29558d6-4059-4337-bd40-5256b150f01b": [],
+    "8034020b-5c18-4054-815d-d659dbaf992d": [
+      "ai_generic_fake"
+    ],
+    "3e0d9a6f-cc5d-4950-b4e9-21b5a43afac3": [],
+    "8a655db3-ca95-469b-92b8-283023d73e72": [],
+    "fef38559-af9a-4dfe-8017-c9f4f8a237a5": [],
+    "d2b72260-734d-4175-9371-a5217a360408": [],
+    "54a0bddd-bf2b-418b-b167-8cc81dfe9d79": [],
+    "11afe64b-93b3-4e48-b451-4f7b2776bf68": [],
+    "1eadb59d-65c0-483d-8a6d-45c61b403b2a": [],
+    "9c6e9f71-9b43-460c-9954-ae19f7f90d2a": [],
+    "532be9be-9332-4405-a33e-baf271b347b3": [],
+    "3a4fa178-aa0e-490a-b920-b61020bfc560": [],
+    "d4ef0fe0-a3af-42ac-9d66-38f40eb1113d": [],
+    "6a190dfa-226c-4f65-9f85-e65c876b2994": [],
+    "3c595a3d-c284-41ed-b5ea-f4c2d92c58f2": [],
+    "2a44cd75-731c-4afd-be04-8488d82798bb": [],
+    "e2683ece-2ac0-479e-b88e-da598b1cc861": [],
+    "6ddfda77-8738-4038-a27d-2123ced36fc0": [],
+    "373d8560-8fd9-40d0-aebd-867ec285bf45": [],
+    "e1239e62-7273-44ba-8b1e-0a2019414db9": [],
+    "a5e0539d-27ea-4ba6-a0f4-07547e75c049": [],
+    "b8e51f53-aade-44c0-a5b1-f7f7174c98d5": [],
+    "c150ced7-c8a1-487f-9057-b6ba8a7c903a": [],
+    "61082d24-19a5-42a7-9586-cdc5685829cf": [],
+    "d769bdde-9133-4c54-a655-ca11f77dc230": [],
+    "dc846646-9c6d-43cd-91bf-ed9cf12a1c9e": [],
+    "c88fe6e8-00c8-4e8c-ab9c-4ddca5289076": [],
+    "ba79811e-f762-43b9-b253-d2488a079d38": [],
+    "946b1df9-dbde-4bb4-95d1-bae0ab53e763": [],
+    "f07cf0df-b9bb-4997-96fb-a8b5723e03f3": [],
+    "92808db5-6871-4d01-8de5-72c6368490af": [],
+    "eccdfe42-71f5-470d-baf5-93679e044a97": [],
+    "4ef629ea-d8c5-4205-85fe-ec72b141dbbf": [],
+    "89fa2249-6c5a-4e4e-802e-3a60f40882a2": [],
+    "51c6d734-5c0c-419b-960d-b076ff6e1743": [],
+    "f78206c0-0d51-44c5-ba61-0bceb35a67f0": [],
+    "62669e1a-5535-49af-abea-b7227f176b34": [],
+    "59e9e97d-85d1-4a53-88d7-5c7e2f849be9": [],
+    "a83fc930-89c9-4fb1-897b-153ae8a9989c": [],
+    "f52f8de0-2464-4142-ba1b-dfbf69808d35": [],
+    "584370e7-467a-43f4-9a75-bd3f97fe30e9": [],
+    "e06fc597-ff39-4043-8b1d-26c3b461e520": [],
+    "07c96847-0f50-404c-bad0-5e27ac88cee9": [],
+    "5fbba425-c431-4ab8-b1c6-20727775827f": [],
+    "ff42f28d-38bd-4fe8-8614-a8b57aeccde1": [],
+    "9e0c7ccd-6c9f-4550-b694-64eafd6ac3a9": [],
+    "3d556b76-8b90-46e0-a8d8-1501d10f2e10": [],
+    "0c12825f-1070-4fb9-9c7c-f7b4b8a0e36b": [],
+    "2321eff2-85bd-4ed5-a896-4f4c81fdf2e0": [],
+    "0abb8b52-18fd-41b9-ba7c-a5cfd96c7f0b": [],
+    "710134cc-510f-4090-8bf9-ee60fd84101f": [],
+    "1a7c818d-0cf9-492b-8ac1-ae6a40aa8074": [],
+    "e748677a-a0f9-4eb3-a21f-c0d080d2eccb": [],
+    "31e7df42-5a0a-4fc3-acca-1cb3cb5e089c": [],
+    "5b10779f-268c-4ac4-939b-49dd5d26e116": [],
+    "8ce43d05-d0ec-46b1-ab21-bdda54be4449": [],
+    "88e1feb4-37f0-4285-ad8f-c69b718df60e": [],
+    "7c67c0b3-e26b-44dd-8797-9204f53bfbea": [],
+    "f1167267-863b-45f1-b635-2cd434185485": [],
+    "5acffb6b-f3c1-4aa3-9e86-1be6ec33aca5": [],
+    "8a7d9ce3-8ae6-421a-b0e6-58f991224bc0": [],
+    "98abdfef-4b1e-4bdc-88db-2f07b1aa2855": [],
+    "e9718c12-5825-4f0b-9242-e869baaf28aa": [],
+    "c7036a7b-9999-4304-8552-58b9a90ec6ac": [],
+    "4bf3b78d-0fc9-4426-9d05-533cf4e6d014": [],
+    "b9414636-2898-4fac-861c-c510a470dfbe": [],
+    "23820958-0d50-46aa-894f-a881e7ce962e": [],
+    "bde0462f-e7c8-4e92-af78-de6535d8ce4e": [],
+    "e74357db-651b-425e-85d9-e2784adbf31b": [],
+    "b70c5d5a-7931-4b15-bfa1-b6493ad7a9e2": [],
+    "9de4ef0a-98d1-443b-b3a3-7a3892985f42": [],
+    "4cfad3cc-5f57-4c5d-9192-922a5bc6c442": [
+      "wallet_billing_refund"
+    ],
+    "7b4a487a-2f76-4a4a-a343-c03f82cdf652": [
+      "wallet_billing_refund"
+    ],
+    "e2cc3675-5982-4831-b2de-c6d4f25d6203": [],
+    "c8742182-f4dc-4d2e-ade4-a46628d2fd85": [
+      "wallet_billing_refund"
+    ],
+    "584b61c2-bd65-4f19-bb29-2aec3b9db813": [],
+    "964cd17c-a0ea-436f-9302-a3bc9bca2aea": [],
+    "d096253a-4eaf-4cf7-a89c-1df82963b51e": [],
+    "e7affe5a-fe1d-4c0c-a7ae-9521e9b5ce28": [
+      "remedy_package_upsell"
+    ],
+    "0adc732a-9a9e-4884-be96-c1d7859e7b20": [],
+    "6e744364-4c78-416e-8f15-5c17c9232d4f": [],
+    "fe846f1b-fcc8-4e26-84a5-d8aea40870d5": [],
+    "7b182456-db28-4a90-9d75-37f1648daafd": [
+      "ai_generic_fake"
+    ],
+    "3acb77d1-8304-4eac-b221-39d5abd4b161": [],
+    "8b927da1-7ac3-450f-b26d-af9eab2bd4b9": [],
+    "6d8a07a9-99e7-46f8-b9d3-d350f9543666": [],
+    "2cca24f7-fd1a-4e1f-ac3c-4bcf7d668262": [
+      "wallet_billing_refund"
+    ],
+    "28e0cfab-4426-4b8d-aa16-edeada53af57": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "2402a2c8-1c85-47fe-aaf3-ba445cb8642b": [],
+    "29ca8ad6-c1a0-4392-a597-6a53c9d17b48": [],
+    "8f4837fc-af06-48bd-82eb-24d8df13d3e9": [],
+    "b822e154-2dbd-4f00-b0c2-3c362efb09ff": [],
+    "f1629b8d-e48a-4d6e-ad05-e66756440e4c": [],
+    "aea32be3-1bb9-4839-ba5c-0ae7181a7fa2": [],
+    "5487b562-591c-4cf7-bb49-96bb87c79bc3": [],
+    "92ba664d-5e78-4643-bc51-b918aabb7bdc": [],
+    "71048a68-da3c-4ade-8e79-402a9a985bba": [],
+    "48dc6a9c-3452-4bab-82b5-bb5c886371a7": [
+      "remedy_package_upsell"
+    ],
+    "b79056a6-1eed-4133-9d87-ca098f85d5a9": [],
+    "91ea4707-1ba1-48b4-8d79-09f25bc02475": [],
+    "3bb8e4bb-c861-4a24-956c-b2504e44f487": [],
+    "4d6f420f-567a-4763-8a0a-6c68b30b7c16": [],
+    "34b83a87-6d2b-49a7-ba46-7c6539916af5": [],
+    "5dd9c222-8524-495e-bf88-7939095f2102": [],
+    "3f7b4166-f900-46f4-ac77-ab81c9eb1017": [],
+    "22898c34-e4f7-4bfc-b0fb-51883fa8dce8": [],
+    "044aff37-cfd8-4154-a3b9-b392520a4a1c": [],
+    "66b5d927-8f7f-413c-a733-7539a6f3f23f": [],
+    "e2726836-4ade-42f8-bac9-3014b4521278": [],
+    "e761cde9-9392-4031-8d57-14f6bfde3bce": [],
+    "f31600c2-8aac-47bf-80aa-5ff8326344f1": [
+      "wallet_billing_refund"
+    ],
+    "64cec8df-9375-460d-b0ab-312d257e62bf": [],
+    "20ea2aca-cfba-41ce-bcd9-ff59b118b8f5": [],
+    "768c173c-5eed-4bf9-b355-869f35ab69bd": [],
+    "a4f11819-b1bb-4d06-9c01-1fc36f06eac5": [
+      "ai_generic_fake"
+    ],
+    "8c6bdc38-bf0f-476b-bf22-7af4b6ce03e6": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "1fe0d460-10d1-47f3-a44f-169af7a58158": [],
+    "943bc7ad-9ecf-46b7-af1e-a0770fc7bd35": [],
+    "ad07d8ec-46a6-48e8-adbf-55cfa6316572": [],
+    "7183aee0-fa39-4b4d-aa12-eb3361bc0b3f": [],
+    "ccfad4ef-c596-41f1-9b51-80fef009a0aa": [],
+    "f5f8b843-105b-4237-9a23-a3c2092af254": [],
+    "3ae8ad99-d707-47b0-9147-ffdd9db98bfa": [],
+    "a4345cde-33c0-48b9-b24f-6be15dbd86d4": [],
+    "94eebb78-3bb7-48b5-afb6-bf30fd3b6242": [],
+    "6d0bbd06-05b9-4870-b07a-7685b7c4342c": [],
+    "afe3bec9-6a0d-4c99-83b9-2bfa87e8f88e": [],
+    "81f119ef-0d1d-4258-be4b-e5fc161cc2cb": [],
+    "6b2a3d8a-0de0-4bae-89f5-043b08d4b396": [],
+    "5faf68fe-36fb-4948-b667-16d774b58267": [],
+    "3b4ad310-a756-4020-a44e-4071089f2bf5": [],
+    "29199238-b347-4c6b-a322-c8d274c41ac3": [],
+    "686dc9a1-4033-4500-bde5-d77db5b4a807": [],
+    "d5baa948-92a2-41d1-9bac-b633982d8c02": [],
+    "dd3fa0ea-8ca6-4e5f-b6d2-7214e93663f3": [],
+    "7e7423ef-efbc-4126-b1b6-ddf2b9509172": [],
+    "495b5b7d-4c0d-4b16-9f70-695cc3d96235": [],
+    "8914d5a1-aa13-4f97-9205-976bf02797d1": [],
+    "913aa89f-3d2c-4c11-8ab7-596c2336bc6d": [],
+    "cb5633f2-d4ea-4522-a3ed-d53f30b9df9c": [],
+    "15aedfb2-9714-43ec-aa65-026d544b94cf": [],
+    "04d6eeb0-60a8-437e-94ab-246f6483fc1a": [],
+    "ada8ea1d-c3ac-41c8-9f41-71f63522ec0e": [],
+    "133ff202-6abf-4b13-9972-6220fc1446c3": [],
+    "edf8f3a5-3a06-4924-8276-5631b6507474": [],
+    "ebc9c637-327b-41a1-bfd7-9eb2fcd66cb6": [],
+    "28d1d255-822d-41e6-8dd4-03a7bf2e5290": [],
+    "737c46ec-86e0-45fb-9c8f-c7090690a705": [],
+    "7ccab711-a4e4-427d-b8b0-f094993a5f3a": [],
+    "cb587eca-b0bc-44cd-a508-5655dbf23111": [],
+    "f021d75a-263c-4701-8f0c-23084100982b": [],
+    "068850dd-da0d-474a-b87d-39d99146ce7e": [],
+    "9674b6ea-5223-4cff-8523-feba6b2b2413": [],
+    "4d59304e-f8b9-4aaf-98cc-f2c617265df8": [],
+    "d8c4ade3-dce9-4261-943b-2a8b11df83a6": [],
+    "400800e1-35df-4ae5-9dc2-94b48925f882": [],
+    "1ac40fd1-cde8-4df5-947f-6c6e787cea16": [],
+    "611783d2-fea9-47ea-bd35-89bab6e7ace5": [],
+    "1356484b-220e-48c9-88f5-306412673ca5": [],
+    "4b48c492-15ce-4028-afea-96ed95310c1f": [],
+    "3a575183-9cf0-454a-a6e9-b9924457e523": [],
+    "dead80ee-9db2-4552-a4ba-a180fb843d84": [],
+    "7ceba253-1cae-4c2b-8110-e696b797851f": [],
+    "1846e76c-7b89-4ad6-b059-5e8598943aaf": [
+      "free_chat_timer"
+    ],
+    "e3cb96fc-1f08-4565-bdd3-4d685c5eaaff": [],
+    "5059e92c-c714-4c1b-b5fe-ef1aa90efbda": [],
+    "2c9991ad-9ff8-41c9-b7f5-944764500e66": [],
+    "aebaa620-dd72-40e7-aba8-7732d5d94fbd": [],
+    "98deaf94-8011-4b8b-80f7-bd9fd5c23707": [],
+    "d4fe1da8-840e-4941-a965-7944bc1ba578": [],
+    "5074afd7-1342-4de8-889a-573039c95b4c": [],
+    "f7ed9a25-761a-4cf1-b788-4d650a4a0aa7": [],
+    "04322b46-b04a-4b81-b427-c7d01435e278": [],
+    "91b38173-fc89-472e-b8ea-f4e09e2af46c": [],
+    "91adb961-1d38-437a-8695-9df4f39bab04": [],
+    "1e8f7b76-df41-466e-8598-08f9b7ad1c87": [],
+    "03da6e61-b7b9-4fe7-99f1-3d9d93d652cd": [],
+    "138f2d5f-0240-4fbd-82cd-ec16bac5a099": [],
+    "68528120-b404-4d7b-b7be-f1b154989709": [],
+    "95df9b12-b5b9-4262-80cf-97ecd2ded798": [],
+    "a619c8b2-85b5-48de-bb19-672ebf35db1e": [],
+    "3951128a-34d3-4620-9a51-4062c61fd02c": [],
+    "f4236687-ae76-41e4-8a9c-2045be0df696": [],
+    "d429505a-0abd-4f81-ac21-3ec9ae49702a": [],
+    "010285ca-d87b-4725-8c2a-e16aeaf32689": [],
+    "8bd0f76a-699e-4c93-a6d5-f549ca7bc294": [],
+    "9fe786a1-73e6-49a3-a5d5-e55db134aa02": [],
+    "e99c51db-1846-46ea-848d-9faaaad6e660": [],
+    "75974dd3-4438-4eae-b95d-fd2fd15a4708": [],
+    "286db816-8a87-43b8-a4fe-bfd57fbd559c": [
+      "ai_generic_fake"
+    ],
+    "3eba0645-3668-4094-b531-aa219a9fe097": [],
+    "c49f88ad-0eae-449e-ba57-4ffe5444e3c7": [],
+    "76212ce9-bc99-4144-b5d3-0a85e6523621": [],
+    "baecec39-2815-48a1-bb26-a771b7649539": [],
+    "537befcc-03a9-480a-9e86-69a094356835": [],
+    "7b45e470-d384-41dc-bbc0-92ae579439cb": [],
+    "ebf66d33-c5a7-45b3-a2bc-0ae0bb68a187": [],
+    "e8bf958e-5748-40e1-ad99-3cb0fe7696d7": [],
+    "cc00b471-a2fc-48a3-ba0d-da6c5721e7b6": [],
+    "b55948b6-03bc-42dd-9ca4-7b3bfdfd48f1": [],
+    "27623a4a-22e4-46f9-bbc2-5d82b91bdf78": [],
+    "b64b4f44-4471-41a4-891d-d0bfb03e69a2": [
+      "wallet_billing_refund"
+    ],
+    "e8498d13-369c-4044-99df-dd112f72905b": [],
+    "5a19e554-7c0a-4f52-9ff8-aa368debf34e": [],
+    "738a5a92-da27-456a-9fdc-fc59514df874": [],
+    "afd9c7f4-097a-45eb-8911-b244dbe54bba": [],
+    "0e0b3852-b142-42f2-a9a6-431a6fa76478": [
+      "ai_generic_fake"
+    ],
+    "16870873-0533-4d87-811f-8258659c1707": [],
+    "45fc7faf-5830-4d4b-ab85-6f084f650d66": [
+      "ai_generic_fake"
+    ],
+    "eadef6c2-3f61-498c-a726-11b40ffbc1f9": [],
+    "6fe13bce-b62a-452f-8d29-cc6618b6d4ad": [],
+    "bf84bd93-f483-4a1f-b66d-96493a4bc134": [],
+    "f8fe0f74-fd62-41df-95c6-9a3b3c45fa29": [],
+    "fe57dc59-5700-488f-9201-f6702344a475": [],
+    "4d6936ac-0ccb-4624-8125-9e786d09cc90": [],
+    "13fd0eb7-8eaa-4387-b6d7-604769a024eb": [],
+    "fea31201-1add-4842-b8ab-e39f8f9ac0c9": [],
+    "d51d9ee0-6d15-4c6e-867d-0794206bbc43": [
+      "ai_generic_fake"
+    ],
+    "31bbf8aa-fdb0-4147-b90d-42fc326c3c28": [],
+    "00116990-932f-48b0-9ecb-168e656a1385": [],
+    "77c32be4-8638-4916-9fc9-b230261340a5": [],
+    "4eae3b1d-16d8-4357-98c7-fc8c0665f72d": [],
+    "d2c40c8a-7a3c-44a3-b9c9-bf10cc428235": [
+      "wallet_billing_refund",
+      "ai_generic_fake",
+      "free_chat_timer",
+      "remedy_package_upsell"
+    ],
+    "39c438f6-727d-488a-8b51-130b6c7fb165": [],
+    "b496f4a7-f2dd-490c-8419-7cdf49e147d7": [
+      "ai_generic_fake"
+    ],
+    "b38dffae-ff72-49bd-a7a7-d808b770e833": [],
+    "4e58008f-a461-43a1-84a9-c428ab2272ec": [],
+    "5bf9306b-78a3-40e5-8d3d-c24d318c54a1": [],
+    "b86c3ab0-8310-4b12-9c00-265906db704b": [],
+    "3f40251b-fa50-4b90-afef-49dceb88e450": [],
+    "5bc76b82-2d38-4d2b-ae2b-970a4d375a92": [],
+    "395f9f2d-0048-4374-99e9-932f98216d54": [],
+    "6e75909e-353d-4ed7-b777-708fe1510fae": [
+      "availability_support_bugs"
+    ],
+    "3f5f7808-c29c-4431-8fd2-587f2fe2519a": [],
+    "1380285c-8b18-489a-917a-2ce1b9991e50": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "38555e61-73fa-4ad0-94b2-84dbf0c7860f": [],
+    "88ec6ba3-6835-4f06-aef0-0eb000e09c56": [],
+    "70141629-cf11-4b45-9588-2100c3729da0": [],
+    "5c4fedd3-aff0-4cef-a32c-a9ea88c6befc": [],
+    "fb0194e3-0b17-4845-8643-eaa62ebc55ab": [],
+    "818a62e0-fda3-41fa-94b7-b7fb6fe94c60": [],
+    "8fa78b50-24e4-4565-a3a2-462fdde8dd17": [],
+    "bedca7b4-35b2-4b71-bebe-00ef435e6507": [
+      "remedy_package_upsell"
+    ],
+    "90344901-8713-48fb-8fb5-26e99b6a65a1": [],
+    "eb7d093b-4278-41cb-b3ec-b7b3aa81f575": [],
+    "6d004876-24b4-40b5-b8ac-e05236ed9051": [],
+    "6bb782dd-0f98-4d5c-8c7f-7da08f7a01e8": [],
+    "5a78855b-fe2e-416c-94bd-d5be0d4bb2ee": [],
+    "bb79e3ab-d976-4ad6-aa9a-4ead6beedae0": [],
+    "ee52d437-1df0-4e05-89ec-13946257a42b": [],
+    "ab525897-abcf-49b9-8245-7f5b33431851": [],
+    "6957955f-7b58-4a0b-b708-f60cc84b57f6": [],
+    "943f54c1-cb72-4c0e-aabb-58b16f5cbdba": [],
+    "f76ba32b-b286-4723-b821-1fa7b581cc4c": [],
+    "7b36ed78-9b52-4c9b-af93-cb05ad21bbbf": [],
+    "37f006f1-0336-4f45-a45e-c6314ae685b9": [],
+    "65c58de0-04bf-4f9f-8826-f586ab6bee2b": [],
+    "af139d31-3126-4eb9-bc10-519dfcbbd0a6": [
+      "ai_generic_fake"
+    ],
+    "148f273c-ddcf-4165-98d4-6903b626942e": [],
+    "424c11f3-4622-4c06-bec5-96686d4fec22": [],
+    "056d43ba-8ec6-4b31-8642-191e48584cae": [],
+    "38394629-c22c-41c8-b75d-1f7781f9ed78": [],
+    "91c14bd0-1e14-495b-b161-3fbe588acf2f": [],
+    "3ad543f1-ea75-4d88-a32d-9568c6cec28f": [],
+    "5d1b4135-b9b9-46ef-8215-77478328e9f2": [],
+    "9d435646-7324-4d1f-aaac-53284a258a10": [],
+    "ea96882a-531d-427f-aa64-dbddaeb008fd": [],
+    "4980ff8e-a15c-4bff-bfe0-9e2c52be0df1": [],
+    "443ca6c9-2cc2-4a2b-ade7-1c2eadf7abf2": [],
+    "20ca1385-9dea-425e-badb-9d42d8253b0a": [],
+    "27cb5f42-f4bc-413c-832c-fd4e65cfb681": [],
+    "aa64781f-a6bf-4db1-8497-32f441696a3d": [],
+    "70cdb825-249b-4974-bde1-f47359318a4d": [],
+    "c32662ce-5cd9-4dbb-9eed-8d9fb35c20f8": [],
+    "291f711f-73be-435c-8d06-de0e1acf0cc4": [],
+    "833580f6-d92b-4f77-b9e2-668095865cf9": [],
+    "a83f70af-914f-425e-a5da-dec4772c20b4": [],
+    "0d0e83d7-4de8-44ff-ab6a-da5a9aead764": [],
+    "273d9ef6-225e-4309-b9cb-b147f1e5ad53": [],
+    "225aa09a-7120-4daf-9cac-8f3be365a0ae": [],
+    "230b34b8-7e42-4e99-924f-a93dbd978671": [],
+    "8c7fcd78-3b64-4fd3-bc84-a08a02b2431b": [],
+    "69ffee7a-76e5-4c5c-8e78-b40d962f0bda": [],
+    "80200fe2-90d5-44a6-bb14-f5ed771141f6": [],
+    "4e8c0301-2360-4473-8a17-5231f43c7846": [],
+    "58cc6e06-b8a9-45b6-89eb-3cbe11f83088": [],
+    "a2e79efa-5a27-4ed0-8e00-ec8a8e2233e6": [],
+    "03afba8a-d3ff-455c-ae50-6b09efaedad4": [],
+    "2e747130-01c5-4d5f-9186-030c7e848464": [],
+    "985cdc2e-6e5e-4d8d-ab32-f973308f16f4": [],
+    "23a4ccee-4473-4517-8f00-675fd0db9d48": [],
+    "a290d9f1-7824-44e8-ab17-3b1269e74069": [],
+    "0f67c93d-0eb8-46ce-8b16-3c17427bef3f": [],
+    "001e7fa2-fd42-48df-afef-242498ecff07": [],
+    "a7c87616-8f34-4496-8b72-3f230b213fce": [
+      "ai_generic_fake"
+    ],
+    "72e52720-7c81-44c5-a721-473eb45bd89c": [],
+    "9b750974-4a74-4bf0-a54a-141687be9192": [],
+    "54c21b6d-ffb8-4811-bfd8-ce07d3e38b70": [],
+    "b76b0617-fda5-4c41-899b-7db79684d25b": [],
+    "e4ea4ec3-19d6-423c-af1c-7f1e309fc357": [],
+    "3f229da1-252a-4e09-8652-8e9273aa3c19": [],
+    "bb0b9114-e60e-4c1f-839e-790c06fd934c": [],
+    "16351a30-f83b-4fcd-acef-8bfa6744e270": [
+      "wallet_billing_refund"
+    ],
+    "c4f138e3-4096-41b9-81b2-a48d19d1ecd5": [],
+    "c0c8eae0-aad7-4840-b2e3-50f1656a97b0": [],
+    "ffccd65b-69f3-4724-8a81-a29af755c317": [],
+    "8997a4d8-4357-4df1-87a8-f997cb41cd67": [],
+    "6618506f-7de4-4bfd-b92b-f51b9aa36489": [],
+    "923fa9e9-f666-4dd0-bc43-0b2a01d975c3": [],
+    "2383499f-435c-4da1-8ada-cf5e48bbfe2f": [],
+    "73032519-1d31-4e38-b8c7-f26b8824dcda": [],
+    "28bc47e2-b3e4-4fcd-8ebb-5527ba95396a": [],
+    "18a3273b-2487-4e70-bbbb-9ae8297ca5be": [],
+    "a7a894d5-2907-4fb5-8b3c-7753d23a4a52": [
+      "remedy_package_upsell"
+    ],
+    "45948ffa-3a01-43fb-86b7-e62d229e43ec": [],
+    "9884bd33-b9c9-4fe1-81b2-f8c00313f22d": [],
+    "1fa92953-2cda-4973-8b49-ecb612562a0d": [
+      "ai_generic_fake"
+    ],
+    "562435f6-a6a6-4f78-b434-b107efb54482": [],
+    "776cd043-0289-4906-b7e1-2ed1a7ecbcd6": [],
+    "2987b220-1971-487b-bd56-167d41ad436c": [],
+    "a976fac4-5028-461c-aa4c-2fb4cc3d5892": [],
+    "0df2072b-2a14-4bfd-a1dd-e370ff162c13": [
+      "ai_generic_fake"
+    ],
+    "76f93f5a-9d25-4200-8991-d78664c7880b": [],
+    "e01f701a-e4b4-4edc-8533-ddb633b5080f": [],
+    "abbdd1f0-8e46-4253-9785-1e2dcdb6d38c": [],
+    "1fcff57d-d832-4fe0-9231-4718025ceca9": [],
+    "06847495-bd07-4ea8-a281-fa6781d07519": [],
+    "af63c37c-fe09-4f6e-a94e-3820d772b697": [],
+    "06920e96-3c57-4790-8d87-27ec594a4dc2": [],
+    "80e68c69-4f02-48e0-9640-72d5b6130780": [],
+    "60a5993f-9ee6-401d-9943-58595d504598": [
+      "ai_generic_fake"
+    ],
+    "8ecea7da-9ae7-40bb-b5f1-d23cddf1e14b": [],
+    "56935d35-564b-4a41-982f-8d1e8ed1bb80": [],
+    "0a3d230e-37fa-415e-bc5a-618444a04919": [],
+    "f71dcdc1-1b6c-43c0-9e88-624e0c6cb52e": [],
+    "b231ab63-51fb-4888-9e7c-0e799a444364": [],
+    "7f45cab6-f925-4d54-a452-3f9c3a8343ec": [],
+    "91dbf8d0-b671-4b5f-9c09-76f8dbad87f7": [],
+    "edf6a0f6-0bb1-4793-828d-ce510080130f": [],
+    "5daeae2a-bfa6-4c0e-b404-c4e27c98318b": [
+      "ai_generic_fake"
+    ],
+    "0387d43d-e27d-4514-96c8-3cbd32b0fc6b": [],
+    "a4015eb5-bb57-4fe9-8e9a-304ffdd832e6": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "efbd9c2a-de4b-41c1-8012-e4642f2f6137": [],
+    "9f5dbd96-ae2f-41ff-ac90-ea16f0a89af4": [],
+    "14ef1123-9a0d-4312-b84d-dbd0cb81612e": [],
+    "fb52cd7f-c44d-4baa-8a71-2302701c6429": [],
+    "99c1f256-0728-4fd5-bd45-23e59b432ce4": [
+      "free_chat_timer"
+    ],
+    "c3f136ac-7c6c-439e-b0aa-3c388ebcc27b": [],
+    "58d5ce41-1e6d-4584-a3a0-7f3866de626d": [],
+    "5c0c6b7c-89d2-472f-9955-63bb4a99b1f7": [],
+    "cdd6888b-67e0-4c70-87b7-9d4c77b72d33": [],
+    "54616147-50ff-4a7c-a690-27b8a2d9dc9e": [],
+    "f9d1f6fa-c1fe-4a8b-9937-eaa0253b61a1": [],
+    "c6930f48-c7a2-4282-bb0d-95ca41fad5a5": [],
+    "817b2dc4-0963-411e-96ff-f23aeb21efa1": [],
+    "b4d7e9ca-8179-497c-8e1b-6b80b3f52d53": [],
+    "4987b5ab-57d9-427d-8073-372f7ee90499": [],
+    "998c6bbf-c1ad-4c9c-80bb-160a7fc0b9d2": [],
+    "146699e6-d232-4db4-a47b-f06bd66a5dc2": [],
+    "c9c76583-a571-475d-8bbc-1e0deb889b62": [],
+    "02f2a879-d840-4d05-91d2-c16a035a4e2e": [],
+    "24feca7b-ecfb-4bbb-a265-6b4a804d5bd1": [],
+    "5647331a-fd76-4e82-a3f1-d5722a031c42": [],
+    "0238e4a5-cfe4-42f0-93c9-97706fe4c577": [],
+    "056e5d4f-d401-4f60-a97a-23cef9ae809c": [],
+    "f1ba8768-5d42-44af-9270-46a49b0f191e": [],
+    "8a6068e8-c620-4f5f-8e0c-243d41cebf70": [],
+    "06eb62d8-3d05-4448-9797-4f4efae12a65": [],
+    "736e3060-47c7-40ff-83e1-10da9257d461": [],
+    "baf568ad-04bf-42dd-94d6-d2cbac31e9a6": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "e948e553-155e-48b1-8f33-4432acf23792": [],
+    "6d2bb9de-7a19-4f58-9bb8-ec987d3db707": [],
+    "63858a2f-f4ce-49ae-a10e-4be9fe11b45c": [],
+    "7aac98e0-2ed5-4b83-94aa-8b1d7fb41988": [],
+    "fcad56be-aa28-4ac7-817f-afb6db73cd1d": [],
+    "a4ceb2a2-9dd7-44fe-a007-a3522b8d36b7": [
+      "ai_generic_fake"
+    ],
+    "ccd83ae8-cdf2-464f-b6f2-aeff15a9f2f8": [
+      "remedy_package_upsell"
+    ],
+    "a7a1df96-509b-4d60-acc0-d42ac2addc85": [],
+    "e2f38e37-1ac2-4a2a-8ef0-0b40cb82f732": [],
+    "7c67aa7e-fe36-457e-b62b-80b2745ce72f": [],
+    "631ad318-eff4-4be8-aae7-42151e3eeb83": [],
+    "65f022ef-74cf-4ba2-862a-3362054510fe": [
+      "ai_generic_fake"
+    ],
+    "bbe6e8cd-932c-42ed-b67f-22d20225cce1": [
+      "ai_generic_fake"
+    ],
+    "b5803f2e-5869-4f2a-a2a9-c4f227d541f3": [],
+    "46452158-ec58-4332-8ea2-d92beb8ba024": [],
+    "3b23ba68-09fa-47b7-af58-b58c47ae017e": [],
+    "5fc8ef01-15a1-49f3-9540-2346a04b4bc7": [
+      "wallet_billing_refund"
+    ],
+    "706a7ff6-9b87-4c63-b6b3-663a0dfb41bb": [],
+    "314f2770-2676-409b-a2e2-a0564048595d": [],
+    "d6c97d07-3434-489f-baa9-d14ae2530313": [],
+    "ddc63d4c-a5fb-40f1-82f3-3ef0212a4e7d": [],
+    "8765925d-8f05-4c4c-8a4d-c736e9a315d2": [],
+    "025c9df9-d745-4a81-9d88-14106152e214": [],
+    "af3898f4-706b-452e-bd61-c8b243ae14de": [],
+    "c6c20e01-7cf7-49a9-aec1-16a311683c07": [],
+    "e4517e75-865d-4887-b6b4-98d0eb86051a": [],
+    "c041ea03-dbd1-4c1f-835d-657d1d48d903": [],
+    "b68fe544-1793-4d4c-8673-49115c41f4b0": [
+      "ai_generic_fake"
+    ],
+    "edb2bd0a-75be-4435-9330-f0bf3cd2f156": [],
+    "371ab6e6-5243-4e82-be0f-e5a0d582354a": [],
+    "2eba45ce-5706-42d4-b632-d23585907b21": [
+      "ai_generic_fake"
+    ],
+    "612f22ff-2dbf-4584-81b6-d0fc15c0fde4": [
+      "free_chat_timer"
+    ],
+    "52eac7d6-078c-4117-b7e5-4fa88705808c": [],
+    "5c2b7a38-1875-44b0-a2d1-76dbc19491d6": [],
+    "cd166e33-9404-4a11-af5b-fc0cd5c093d9": [],
+    "ce7dc71e-ca62-4740-9ec0-2cb1a799c3bf": [],
+    "5d34e762-e2fa-4c98-8faf-5c86d5cf9ef2": [],
+    "1af8ddee-2f61-432c-a295-c7f1883eae2e": [],
+    "0f080f4f-1fa6-4d4b-8eff-be2bd2e16f77": [],
+    "d68a6e4a-51d0-4c70-abb1-13167bba759e": [],
+    "a2036695-ffb9-462c-bf55-8d73d56039a6": [],
+    "2dd0b00e-1f53-4b2a-9a0e-ebf0c6b06c83": [],
+    "835965f4-ff01-4ab1-b54e-d3094acf3e00": [],
+    "4965cc9e-7aa7-4be0-9bce-751d4b9ba04f": [],
+    "48a9ba9e-a632-42ee-9988-d0714157c1fb": [],
+    "31b0e363-e65a-479e-88d1-cb95e7b03958": [],
+    "b4578e8e-3e50-4efd-b362-6a4afaf384f1": [],
+    "2c945be4-6fcb-4236-8ed4-26a583eef50b": [],
+    "3890306b-0fcd-4e68-8524-9eaedaa3ff79": [],
+    "26cc201a-a861-46df-8e76-0f932fba068a": [],
+    "d2b0f143-d695-4068-bf8a-d624e0195d3a": [],
+    "f87a572b-e272-4c06-b762-e16e32dc432c": [],
+    "82571c16-81a2-4242-b08c-63b15561671e": [],
+    "b1ddfc02-7e2f-417c-a1cf-19f8f7e40ee3": [],
+    "1d6185e4-9e26-49b4-bf05-bdb10c565838": [],
+    "10282765-c595-4dd5-a8a2-8c4cb01250c9": [],
+    "bc9ee4f8-d111-43ab-ad8b-691478c21bdb": [],
+    "f9d2bea9-d433-4377-931a-aa654d8351ac": [],
+    "f2a25916-d7e7-42b0-8c01-1528b91019c5": [],
+    "c76cdef2-8c25-42fb-acb9-37cc89e62f2f": [],
+    "e5481b02-e40a-452b-b5cc-45c51b2bc4c1": [],
+    "0ba735b8-2501-4463-b260-c65c83587eee": [],
+    "a1251049-7399-44f4-bf35-b5d0ad563c64": [],
+    "5d1c614e-7828-4ddb-92c2-ad5f31f26698": [],
+    "8ed950d0-6c29-4e8b-9915-d5637758dcce": [],
+    "691a4ef0-3130-462f-80b5-0a867ce8aeee": [],
+    "85bee01f-85f8-4b38-991e-6512f202c0b4": [],
+    "456a1db6-03ca-42e5-a920-a339068fda21": [
+      "ai_generic_fake"
+    ],
+    "cc53aeee-13e2-4ade-a689-ed91c5ea162b": [
+      "wallet_billing_refund"
+    ],
+    "87ca1c94-36c0-4352-b555-adcb850dd31b": [],
+    "cb3ac993-fdb2-47ad-aae3-263fb8145c1c": [],
+    "92364de3-7d67-4557-804c-788489b7960c": [],
+    "947f48fa-31ba-407b-834f-7198e6ce6119": [],
+    "ab6a10b7-db5f-481e-9511-c4fdb01df7a8": [],
+    "cb90d7fd-208e-4352-8637-6f86ef449120": [
+      "ai_generic_fake"
+    ],
+    "4f622537-621b-4074-a01d-c74c433866df": [],
+    "85046f99-6973-44f9-8326-92137cd7be1a": [],
+    "e40d8980-dfbb-4493-81b9-db985b4b8b04": [],
+    "c6537c92-c99b-4290-80fd-07b8e73a83e7": [],
+    "fbbabbd2-c8be-44ce-b9d3-16048178a03d": [],
+    "863c1cb2-3cc9-4fb9-9b45-9314b6205392": [],
+    "0c9caa63-620e-4ba0-9c08-592b8ba8e954": [
+      "wallet_billing_refund",
+      "availability_support_bugs"
+    ],
+    "f8b28afb-37ac-44db-970f-6cf3d642145d": [],
+    "9fa255a0-85f4-4c0f-bafa-c2fec4a0d4a8": [],
+    "5950b437-dbde-4e25-b7c0-16f6c367c4f2": [],
+    "60128021-9cff-46f0-a018-7c3dcbc989fc": [],
+    "28fb8b19-4706-4011-b084-8e71239018d3": [],
+    "af88296a-daa8-40ad-ade5-bc445dfb0e99": [],
+    "51df3620-aaa4-4668-9731-3f71869e60c5": [],
+    "5c0483fb-27d5-4540-a23a-d2b2beed876f": [],
+    "98222131-3ee7-4742-9add-9b646fa0ddcd": [],
+    "266eb354-1563-4fd8-911d-11751e3d6565": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "204b5a52-6770-4481-9b72-acf2e6b59dab": [],
+    "5574db09-7bfc-442a-80f8-f116fe81306d": [],
+    "bb877c72-06c9-4860-9912-89c408866705": [],
+    "c2366ab5-0a15-498f-b309-8bc5f5f944eb": [],
+    "864ee811-7e95-4d9a-af52-dbf972af8447": [],
+    "eeb6240e-5769-411e-8a19-67d2ebf7bf58": [],
+    "8ff5f63f-c757-46cd-8b2e-a35cd81841a5": [],
+    "7ddb5e4b-1af0-481e-a250-18907a9ae235": [],
+    "c95bb16d-ff45-4948-abbd-8aa5c8e9b4ac": [],
+    "5a93a1d8-2b64-493c-b502-9e9f42771440": [],
+    "217b8428-62b4-432d-8d5f-fa7f3a611035": [],
+    "9058098e-9859-4d2d-9989-9d71a16466c6": [],
+    "939f03c2-4df4-4088-adc8-8f8fea2dfc5b": [],
+    "7e8e418b-dbb0-4a26-b744-08dfc5b31e58": [],
+    "6d743196-e768-4598-979d-bb016b655733": [],
+    "ff29714d-e0d8-47ce-9745-ee4b47647084": [],
+    "ef0af051-2903-4420-92fa-c7b21ed052f8": [],
+    "e6ff3ac5-c662-4990-b674-08b4f779c29e": [],
+    "3976733b-f8c3-4659-b588-3140a4a6c973": [],
+    "58c74f48-f3a2-4fda-8cc3-1ba096e1fd59": [],
+    "c5971d74-ab5e-45c7-9c8e-1830c557caeb": [],
+    "faa2ad21-f3ac-4bb1-ac8f-ce0ecc93b92c": [],
+    "947a692e-fc6d-40e3-bd8d-9da13cbedca9": [],
+    "e14d7f57-e0fb-49f8-83ce-4a256035d463": [],
+    "1b2de3d3-e19f-4976-967a-0f2c350b87ec": [
+      "ai_generic_fake"
+    ],
+    "7a887698-0e9a-48e5-8f20-ac0956709314": [],
+    "1b286901-5297-428c-9ed5-7b9314d162eb": [],
+    "e0d3c5c8-5226-4ff8-a204-351e2f0dcdbd": [],
+    "d949e747-3d43-4f0b-a9e5-d2b666c60745": [],
+    "8b608b42-a6ae-45f5-adf4-b140bf3359fe": [],
+    "f42f4120-1db2-473a-89c7-179e090ad992": [],
+    "b2e17c2b-7823-4230-a5d3-8d06b3e0f458": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "06d292ca-a276-4339-a3aa-fe619ae07b2d": [],
+    "a08c0a63-2894-4b25-8fb6-d04d95d5c70e": [],
+    "836cc194-a95c-47cf-ae59-1ed7eb96228c": [],
+    "4eadedec-4828-4110-8a07-7778ad11712f": [],
+    "619b6f67-71c5-436c-bf6d-e9e00ee94b22": [
+      "ai_generic_fake"
+    ],
+    "0949c11c-2e03-4250-98ef-7a199abf6709": [],
+    "3693b163-2b88-4af7-8d7b-f6c1d232ca4c": [],
+    "7adbe865-551a-4396-b977-d4f476e66e87": [],
+    "89a7638d-6396-4deb-b7a8-1f2dba7062d4": [],
+    "3da66550-5c5d-494f-a9e6-184a4613b406": [],
+    "17757576-c3c3-482a-ba9c-7041d0d4d92d": [],
+    "9a83fd62-13d1-4cd7-be2a-f1e7d1aae7fc": [
+      "wallet_billing_refund"
+    ],
+    "18186686-4b42-47a1-9d0b-31f876740c5a": [],
+    "2cc6a87b-28ed-43ae-a02d-48fc5333909d": [
+      "ai_generic_fake"
+    ],
+    "229639f0-2b8f-4f78-9971-18af24d7a831": [],
+    "cef1eaea-fc8c-4906-87c0-576c7358fb85": [],
+    "84985ae9-6f81-4e1d-adb0-c634c228da36": [],
+    "be4b595a-5c55-4e16-a448-ab68d65fd6a1": [],
+    "b10bc69c-b0e6-41c3-83d6-77922232a331": [
+      "ai_generic_fake"
+    ],
+    "45a898be-cf88-4937-a2d6-6b913d966107": [],
+    "c45bdb7e-886b-4298-aeb0-ee452f828d71": [],
+    "ab199df0-bd03-40c3-8a3b-7bbc9e8c0377": [],
+    "27aea410-3e3d-4a6c-8afd-ceb71af1cd05": [],
+    "7e86b6f1-5205-4c6e-a620-bdd6f0ad35e7": [],
+    "50a8747d-1568-4354-bf5e-bc3c42162cd6": [],
+    "5eef6936-94d5-4f7f-b17a-a1bf2c6da927": [],
+    "ceeb8928-d38c-47d4-a45f-10685f345872": [],
+    "abbee93a-6d4b-4a0e-b688-ce6345e9de80": [],
+    "8ddac8dd-92e9-4cff-86f0-c5bcf57803a0": [],
+    "063f207a-8a41-47f5-841d-bb1e2e25aa46": [],
+    "9115cef6-45f4-48da-8a2f-fc820b35f6c0": [],
+    "3471793c-a768-46fb-baab-dab5aaf90580": [],
+    "0600a3db-6b14-4ead-a119-16bbf8e8e651": [],
+    "3cca9fa8-be95-4033-a206-d9a3840c4461": [
+      "ai_generic_fake"
+    ],
+    "c5e06743-25c2-4c1b-b313-0a16a633468f": [],
+    "f7ed1a98-1ac8-4659-8d0d-da9368927827": [],
+    "d02a988a-0b56-4e5f-9be6-be4ae726de37": [],
+    "ef1676ff-332b-44d9-b757-c5048220b27e": [],
+    "1462c7e0-8510-41c9-9e4e-91daad184f55": [],
+    "379908af-525a-4d95-80a1-34e04d364c6b": [],
+    "e2288012-0a81-4fcb-a07c-dca8eb6f0430": [],
+    "e3c16248-f8f1-47c5-99be-6d0c49abd140": [],
+    "74143c3d-341a-49ad-91b9-e0045025e7f5": [],
+    "6f9613ff-021b-493c-be16-9cd6e353ef00": [
+      "remedy_package_upsell"
+    ],
+    "051b8b8a-6823-4fe6-8319-23c4b789bc4d": [],
+    "5bc483e9-17d2-41d3-bfc8-f306606cf75f": [],
+    "d1d49cfb-b65b-459e-99ae-b1442c0a0b80": [],
+    "c1802afe-69ca-4abc-adf4-94800be6ef23": [],
+    "21647e22-facd-443a-87a8-0c7f52e6458c": [],
+    "e613e991-ec3c-4b23-83c4-21eb42e9ba71": [],
+    "e8ae8689-24d4-4141-a8aa-97221baf43df": [],
+    "0b02cbdd-6ae3-4b20-9c93-1f3acef089df": [],
+    "40195db8-725a-45ea-aace-a1c8bb5e364d": [],
+    "15974d87-bcd3-4c6c-9106-e0da22a3d2ab": [],
+    "938fd0e8-7fd1-4afd-b95c-b0be1be25981": [],
+    "1eada77f-313c-4931-8b50-164493528158": [],
+    "ca58b452-f419-4cc3-a320-9db6cf2ac89f": [],
+    "ce4c59fe-b5ef-4f17-9f51-b6b634f34e20": [],
+    "6c1e773c-d6fb-45c3-87d1-2ceab496de4c": [],
+    "98d2cc49-ad3a-416a-b867-2819b3deed95": [],
+    "e69f7705-00fc-4209-ba33-4a2408c46796": [],
+    "22b78c1c-5bdd-40e9-ba0e-e421640afe61": [],
+    "effe9287-19f1-44f6-b096-74763b923786": [],
+    "dfd0ed5f-95f2-4ad3-8d86-8e49994a30f7": [],
+    "ee63e155-732a-473b-9ede-d9019c0c4e92": [],
+    "64309a06-06c5-450c-98dc-b045a1654f98": [],
+    "7cde82c3-7ac9-4899-957a-914455070a68": [],
+    "53e983fd-8daa-4a03-846e-610919140903": [
+      "ai_generic_fake"
+    ],
+    "c5187b39-2023-4d44-8a00-a2b34695a6d0": [],
+    "db919352-2e28-4e60-a205-371783e796cd": [],
+    "dd8f3f19-4616-49ec-bfa9-626c1e6ed0f0": [],
+    "643f977f-3865-47cc-94bf-6b396c6a497c": [],
+    "2f797f91-5b21-46f4-92dc-8373539205a7": [],
+    "58832a5e-4845-427f-aaba-a67b99bc3426": [],
+    "394a58a6-bb2e-4718-b6c4-95d6669e9461": [],
+    "9613efe3-43ff-44fe-8710-279daad324f9": [],
+    "364a5c0b-b62e-45b5-8488-95a7d3fa3b3f": [],
+    "c19ce0d2-c27f-455e-8228-4e23814bdb1c": [],
+    "8ae8f8ac-6715-4017-a91b-5ef78d6ac203": [
+      "wallet_billing_refund"
+    ],
+    "afbfb317-c26c-4d17-b145-9cca952e05ae": [],
+    "d782f590-1350-4373-835d-72c574967f8d": [],
+    "40512a82-7670-4859-8d81-1d4b81a95f71": [],
+    "ce00d038-4cfa-465b-99d7-091c5ca25b44": [],
+    "94c4f89c-9aca-4652-b079-9654435d09a1": [],
+    "c448f2c0-6006-4ff7-ad65-bed03abb7041": [],
+    "052e089a-28cd-4cd3-98fa-810031b6a330": [
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "f8833a3d-c3eb-4651-829c-21bcfc23a3cd": [],
+    "10c1aad9-1c9a-4c6d-8c96-02d992338a49": [
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "46395682-5328-4ae2-abf1-94e505873570": [
+      "wallet_billing_refund"
+    ],
+    "68353709-09f6-4186-baea-19ece340dd07": [],
+    "51275d5e-fdfe-44bc-aa61-c42f7d2bba3f": [
+      "ai_generic_fake"
+    ],
+    "32d6376c-90a7-475e-960a-171e93b2a5b5": [
+      "ai_generic_fake"
+    ],
+    "95bf31bd-0913-4f6a-840e-b30f527af7cc": [],
+    "91214cab-d820-4f1b-80f3-f649002488fa": [],
+    "4b59b196-2af6-45ea-9605-87cd141c94ba": [],
+    "47a79d55-1f6c-48e1-9d9c-069fb8697835": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "9cc9d6b3-b9da-4128-be0f-379c60789752": [],
+    "d327c896-af79-4f22-ad39-519747a26c2b": [],
+    "5fcc3610-c445-4ef4-a0f6-30c91c004549": [],
+    "75275385-f048-4d2a-9bb8-296467d360cd": [],
+    "ced5ae74-2235-4b3a-b1d2-05ca520cbbe4": [],
+    "fc7d9d2a-f71b-413f-b5a5-42db35c60a69": [
+      "wallet_billing_refund"
+    ],
+    "638d54b2-940e-4da3-b44e-78b50c2b3e04": [],
+    "079fa7b5-2a39-438d-8e08-deda5724ebd2": [],
+    "22684ea5-b55f-4e74-a82e-6ce6921b9de5": [
+      "availability_support_bugs"
+    ],
+    "9cb4ce12-0e00-4224-a25f-1602cf0664e9": [],
+    "9c35df47-8fb5-4bcd-a536-40f1ce9ab760": [],
+    "e1f799a5-d3e1-40cd-a41a-6bade1ddb186": [
+      "wallet_billing_refund",
+      "ai_generic_fake"
+    ],
+    "56bd8c3e-ef74-4665-81ef-03e586c29db1": [
+      "remedy_package_upsell"
+    ],
+    "8b281dc4-4743-4bc6-8a4b-aacb9baefc6f": [
+      "wallet_billing_refund"
+    ],
+    "58565db8-6e59-4780-8f45-f5eef18da3c2": [],
+    "0491f0dc-32c8-46b1-9a25-e88d71074954": [],
+    "0f282ef3-b7c9-42b0-a617-7a78f51eaa35": [],
+    "a1f0af9f-03a2-43b9-b86d-02e8e1b9da5e": [],
+    "b755dcbb-b013-4bd5-8d19-2c9bd68c6ff1": [],
+    "c6d537f9-72ca-480e-830b-9ce809bad328": [],
+    "8bf22c28-2143-492b-93fb-8b243deab761": [],
+    "f1f1e0e6-a15d-4775-ae69-b50b704c07be": [],
+    "17f05b78-42d4-4d4f-912b-1f37a50bf0d6": [
+      "free_chat_timer"
+    ],
+    "fb1359fd-b4f6-4c55-be3d-46efbbdf493c": [],
+    "901af3b5-abad-4bff-851a-40dffc674dfc": [],
+    "33dc559c-73db-4e61-b888-c5fe9beb1224": [],
+    "27b0811c-1735-4b02-a3b2-aa074f312ea5": [],
+    "27e805c0-2e99-4d75-b1f4-59dc8d44b4da": [
+      "wallet_billing_refund"
+    ],
+    "8102d1c4-cd38-43cf-8c28-4928a29aadad": [],
+    "750057da-f315-4482-908c-67b6caa87389": [],
+    "e0d57793-c97d-4629-a5ce-17d0eb9f4689": [],
+    "4db849a1-e554-4d92-ac73-dc577306fe6c": [],
+    "6dedaca2-def5-4aea-95a2-f0cae17c3c74": [
+      "ai_generic_fake",
+      "free_chat_timer"
+    ],
+    "cc3133f0-d973-4237-97e7-b24984b04c58": [
+      "ai_generic_fake"
+    ],
+    "2af1a55a-742a-4b06-b04a-e1121ce62629": [],
+    "095124de-842a-4358-a974-1184f5fe5798": [],
+    "0320bb0d-637a-439a-b6b5-f3b8639630f8": [],
+    "76ba2dc3-b46a-4fff-8e90-e4f0b4e34a2b": [],
+    "bb308ab7-084d-4f9a-bf0c-6f25e4d58ef6": [],
+    "f230c950-d32a-4c60-ac89-6d83912bd379": [
+      "wallet_billing_refund"
+    ],
+    "de6b115e-a94b-4ba2-986b-98c734b95395": [],
+    "0d16e159-2df4-40bb-803c-dfb5040e1cbb": [],
+    "6b28b01f-03c2-4343-b0ff-c6f4ba9ae006": [],
+    "bb7017ed-6e64-4d75-a8b5-f8acb99e947a": [
+      "wallet_billing_refund",
+      "remedy_package_upsell"
+    ],
+    "39a73ea9-1bf2-4e12-8f16-b7d9a188d136": [
+      "wallet_billing_refund",
+      "free_chat_timer"
+    ],
+    "a17860ed-5dd0-43dd-950e-3ba9476c29a4": [],
+    "3701d790-995c-4fb1-852e-77b3ab610b3a": [],
+    "091a107f-3fd0-4ef9-962e-2a72cfd7fe58": [],
+    "a255ff16-b041-40fb-b55f-8f5156c57871": [],
+    "9d952f0a-0083-44e3-b672-e6640a4ed5c5": [],
+    "041102e6-aab2-4e17-baae-a164d6643ad0": [],
+    "0b503694-e3de-4e55-b999-ba9d397f3fb3": [],
+    "d8892410-7451-4e87-8017-77e00aeeb076": [],
+    "34363c6b-b515-49a3-a216-3e6700e7815a": [],
+    "bc1e3f3a-3890-4b95-acaa-96155168a96a": [],
+    "a1441abc-8c30-46fa-b264-1299190d011e": [],
+    "cd47b551-d5c1-4404-a42a-ee2fe3d47924": [],
+    "f5f64f09-6c15-469b-87d7-0a63990158ed": [],
+    "b2596f2b-71f6-4042-8ad6-c85078206aa0": [],
+    "b1912db1-455e-4a07-8986-e8bd1383f593": [
+      "wallet_billing_refund"
+    ],
+    "9359b6bc-553e-4f89-a6d3-49689d258fcb": [],
+    "9838fdeb-32f9-4e15-85b1-3e797e7340c7": [],
+    "78406292-a118-4ec9-b773-d7e2b74d9f9c": [],
+    "47fe5266-5341-4466-a5fa-3c2eceb648a0": [],
+    "25786553-e7b0-4966-9548-0cdb69af97bb": [],
+    "99018e07-bba9-4278-b559-a5ce28e66a9b": [],
+    "a0044512-efde-4de4-810a-6ed8570d22cc": [
+      "remedy_package_upsell",
+      "availability_support_bugs"
+    ],
+    "e3caba84-3461-4ae3-ae62-16f70452f41a": [],
+    "e2527360-f11d-49b2-a2cb-a90b6b069db7": [],
+    "fcf38a7a-7d45-4ef9-b4eb-94a7d0ea1dcd": [
+      "remedy_package_upsell"
+    ],
+    "834c6668-d329-45b2-ae95-6aefaaa95834": [],
+    "bc6d3a0e-dda9-4039-8862-8009fb0fc92c": [],
+    "3a191301-0851-43f3-bcc3-99fbcf813c52": [],
+    "ff7a6f51-8f6b-4d57-b118-b0d33bc2ad0a": [
+      "wallet_billing_refund"
+    ],
+    "433dfe32-6263-47d0-a100-7e6516a8f8bb": [],
+    "77c640cd-65f6-403f-a3a4-979359958132": [],
+    "3422a28f-f49b-4199-a1b0-6f1765cfd3db": [],
+    "fd05d68f-523f-49c9-a85c-76cd1ab1daab": [],
+    "391cf128-5226-4b6a-80d8-d4caadbe3b05": [],
+    "44d34357-9580-40a9-ab8a-5dab6b2b5d48": [],
+    "85346e1a-3707-4625-9c80-54082ae12a58": [
+      "ai_generic_fake"
+    ],
+    "0484047b-e48a-4ed9-80a6-8866c8663d86": [
+      "wallet_billing_refund",
+      "remedy_package_upsell"
+    ],
+    "a45fb087-6747-414b-bfb1-0e9efa0c61e2": [],
+    "0882ccbc-5d76-4271-86f8-74786799ddf8": [],
+    "8a6c4338-eb1b-4f30-935b-8451cc8f70fc": [],
+    "33f1ce14-5442-42be-9477-c7697ef290c0": [],
+    "2e7a432c-574e-4072-a6aa-dafb3dd33532": [],
+    "13d2c75c-4a62-4d17-bca7-971cc3091913": [],
+    "9fc53292-3206-421f-8345-0407e92de63d": [],
+    "098824fa-21ca-48e5-9754-c8ce774134ec": []
+  }
+}

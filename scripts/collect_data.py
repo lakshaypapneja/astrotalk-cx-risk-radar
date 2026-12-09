@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
 """
-Astrotalk Trust & Conversion Radar — Live Public Data Collector
+Astrotalk CX Risk Radar — Auditable Live Play Store Collector
 
-Collects live public Google Play Store reviews for Astrotalk - Talk to Astrologer
-(com.astrotalk) via google-play-scraper with polite rate limiting.
-
-Outputs 100% live local JSON files read directly by the static dashboard:
-  - data/playstore.json   (Headline vs recent gap, trend, 5 pain themes, versions, quotes)
-  - data/reply_sla.json   (Developer reply rate by star rating & theme, latency, unanswered wallet complaints)
-  - data/meta.json        (Generation timestamp, official support references, source badges)
-
-Privacy:
-  - All reviewer names are anonymised (never stored in output JSON).
-  - Phone numbers, emails, UPI IDs, and long numeric IDs in review text are redacted.
+1. Scrapes up to 1,200 newest public Google Play reviews for com.astrotalk.
+2. Saves the RAW verbatim scrape to data/reviews.json BEFORE any processing.
+   - Captures: review_id, score, date, at_iso, text (verbatim), app_version,
+     has_reply, reply_date, replied_at_iso, reply_text (verbatim), thumbs_up.
+   - Zero synthetic, templated, or padded rows.
+3. Recomputes all summary metrics strictly from data/reviews.json into
+   data/summary.json with explicit denominators, literal keyword-rule theme
+   names, exact reply rates by star band, real median reply latency, and a
+   version table that sums to 100% of captured reviews (including Unattributed).
 """
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import re
@@ -39,23 +36,57 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
 
 APP_ID = "com.astrotalk"
+SOURCE_LABEL = f"Google Play Store ({APP_ID})"
 
 OFFICIAL_SUPPORT = {
     "whatsapp": "+91 92666 82373",
     "email": "contact@astrotalk.com",
     "store_email": "support.store@astrotalk.com",
     "website": "https://astrotalk.com",
-    "hq": "India Tower, Sector 125, Noida, UP 201303",
     "play_store_url": f"https://play.google.com/store/apps/details?id={APP_ID}",
 }
 
-# ── 5 Astrotalk Conversion & Trust Pain Themes ──────────────────────────────
+# ── Literal Keyword-Rule Theme Definitions ──────────────────────────────────
+# Each theme is named strictly for what its regex/keyword rule matches.
 
-PAIN_THEMES: dict[str, dict[str, Any]] = {
-    "free_chat_stall": {
-        "label": "First-Chat Free Trap, Timer Stalling & Forced Recharge",
-        "short_label": "First-Chat Trap & Stalling",
-        "business_impact": "Kills Free→Paid conversion: users feel baited when 5-min free chat ends before a single real answer.",
+THEME_RULES: dict[str, dict[str, Any]] = {
+    "wallet_billing_refund": {
+        "name": "Wallet, Recharge, UPI & Refund Keywords",
+        "short_name": "Wallet, Recharge & Refund Keywords",
+        "rule_summary": "Matches: wallet, refund, deduct/debit, not credited, UPI/Paytm/PhonePe/GPay, payment, recharge, money/paisa/rupee/₹, transaction, loot/fraud/scam",
+        "patterns": [
+            r"\bwallet\b", r"\brefund(?:s|ed|ing)?\b", r"\bdeduct(?:ed|ion|s)?\b",
+            r"\bdebit(?:ed)?\b", r"\bnot\s*credit(?:ed)?\b", r"\buncredited\b",
+            r"\bupi\b", r"\bpaytm\b", r"\bphonepe\b", r"\bgpay\b", r"\bpayment\b",
+            r"\brecharge(?:d|s|ing)?\b", r"\bamount\b", r"\bbalance\b", r"\bcharged\b",
+            r"\bovercharg", r"\bextra\s*charge", r"\bmoney\s*(?:waste|lost|gone|cut|deduct|back|loot|stuck)\b",
+            r"\bwaste\s*(?:of)?\s*money\b", r"\bpaisa\b", r"\bpaise\b", r"\brupee[s]?\b",
+            r"\b₹\s*\d+", r"\brs\.?\s*\d+", r"\btransaction\b", r"\bfailed\s*payment\b",
+            r"\bloot(?:ing|ed|ere|s|ane)?\b", r"\bcheating\b", r"\bfraud\b", r"\bscam\b",
+            r"पैसे", r"पैसा", r"रिफंड", r"वॉलेट", r"कट\s*गए", r"पेमेंट", r"लूट",
+        ],
+    },
+    "ai_generic_fake": {
+        "name": "AI, Generic, Scripted & Fake-Prediction Keywords",
+        "short_name": "AI, Generic & Fake Keywords",
+        "rule_summary": "Matches: AI, ChatGPT, bot, automated, generic, copy paste, scripted, fake/farji/jhuth, wrong prediction, not accurate/genuine, bakwas/faltu",
+        "patterns": [
+            r"\bfake\b", r"\bfarji\b", r"\bfarzi\b", r"\bjhuth\b", r"\bjhooth\b",
+            r"\bwrong\s*(?:prediction|answer|detail|info|reading|astrologer)\b",
+            r"\bnot\s*(?:accurate|true|real|genuine|correct|satisfied|intelligent)\b",
+            r"\bprediction[s]?\b", r"\bgeneric\b", r"\bcopy\s*paste\b", r"\bscript(?:ed)?\b",
+            r"\bchatgpt\b", r"\bai\b", r"\bbot\b", r"\bautomated\b", r"\brobot\b",
+            r"\bmanipulat", r"\bguess(?:ing)?\b", r"\bbakwas\b",
+            r"\bfaltu\b", r"\buseless\b", r"\bpathetic\b", r"\bworst\s*astrologer\b",
+            r"\bno\s*knowledge\b", r"\bnot\s*experienced\b", r"\bunprofessional\b",
+            r"\bliar\b", r"\blie[sd]?\b",
+            r"फर्जी", r"झूठ", r"बकवास", r"फालतू", r"नकली", r"गलत",
+        ],
+    },
+    "free_chat_timer": {
+        "name": "First-Chat Free, Timer & Forced-Recharge Keywords",
+        "short_name": "First-Chat Free & Timer Keywords",
+        "rule_summary": "Matches: free chat/call/trial, first/1st chat, 2/3/5 min, waste of time, slow reply/typing, round and round, recharge kijiye/force, per minute, disconnected/incomplete",
         "patterns": [
             r"\bfree\s*(?:chat|call|session|minute|min|talk|trial|offer)\b",
             r"\bfirst\s*(?:chat|call|session|free|time)\b",
@@ -71,43 +102,10 @@ PAIN_THEMES: dict[str, dict[str, Any]] = {
             r"फ्री\s*चैट", r"रिचार्ज", r"टाइम\s*पास", r"बात\s*पूरी",
         ],
     },
-    "wallet_refund": {
-        "label": "Wallet Recharge, Uncredited UPI & Refund Disputes",
-        "short_label": "Wallet, Billing & Refunds",
-        "business_impact": "Severe payment trust erosion & chargebacks; users churn permanently after a single uncredited ₹100–₹500 recharge.",
-        "patterns": [
-            r"\bwallet\b", r"\brefund(?:s|ed|ing)?\b", r"\bdeduct(?:ed|ion|s)?\b",
-            r"\bdebit(?:ed)?\b", r"\bnot\s*credit(?:ed)?\b", r"\buncredited\b",
-            r"\bupi\b", r"\bpaytm\b", r"\bphonepe\b", r"\bgpay\b", r"\bpayment\b",
-            r"\brecharge(?:d|s|ing)?\b", r"\bamount\b", r"\bbalance\b", r"\bcharged\b",
-            r"\bovercharg", r"\bextra\s*charge", r"\bmoney\s*(?:waste|lost|gone|cut|deduct|back|loot|stuck)\b",
-            r"\bwaste\s*(?:of)?\s*money\b", r"\bpaisa\b", r"\bpaise\b", r"\brupee[s]?\b",
-            r"\b₹\s*\d+", r"\brs\.?\s*\d+", r"\btransaction\b", r"\bfailed\s*payment\b",
-            r"\bloot(?:ing|ed|ere|s|ane)?\b", r"\bcheating\b", r"\bfraud\b", r"\bscam\b",
-            r"पैसे", r"पैसा", r"रिफंड", r"वॉलेट", r"कट\s*गए", r"पेमेंट", r"लूट",
-        ],
-    },
-    "astro_quality_ai": {
-        "label": "AI / Scripted Replies, Generic Answers & Fake Predictions",
-        "short_label": "AI / Generic & Fake Quality",
-        "business_impact": "Destroys repeat-session LTV & word-of-mouth; loyal users report declining astrologer authenticity.",
-        "patterns": [
-            r"\bfake\b", r"\bfarji\b", r"\bfarzi\b", r"\bjhuth\b", r"\bjhooth\b",
-            r"\bwrong\s*(?:prediction|answer|detail|info|reading|astrologer)\b",
-            r"\bnot\s*(?:accurate|true|real|genuine|correct|satisfied|intelligent)\b",
-            r"\bprediction[s]?\b", r"\bgeneric\b", r"\bcopy\s*paste\b", r"\bscript(?:ed)?\b",
-            r"\bchatgpt\b", r"\bai\b", r"\bbot\b", r"\bautomated\b", r"\brobot\b",
-            r"\bgoogle\b", r"\bmanipulat", r"\bguess(?:ing)?\b", r"\bbakwas\b",
-            r"\bfaltu\b", r"\buseless\b", r"\bpathetic\b", r"\bworst\s*astrologer\b",
-            r"\bno\s*knowledge\b", r"\bnot\s*experienced\b", r"\bunprofessional\b",
-            r"\bliar\b", r"\blie[sd]?\b", r"\bhoroscope\b",
-            r"फर्जी", r"झूठ", r"बकवास", r"फालतू", r"नकली", r"गलत",
-        ],
-    },
-    "pushy_upsell": {
-        "label": "Pushy Puja, Gemstone, AstroMall & Package Upsells",
-        "short_label": "Pushy Remedies & Upsells",
-        "business_impact": "Creates fear-selling perception; high-intent users distrust remedy recommendations and abandon AstroMall.",
+    "remedy_package_upsell": {
+        "name": "Puja, Gemstone, AstroMall & Package-Upsell Keywords",
+        "short_name": "Puja, Gemstone & Upsell Keywords",
+        "rule_summary": "Matches: puja/pooja, remedy/upay, package, gemstone/stone, rudraksha, bracelet, AstroMall/store, sell/upsell, fear/scare, dosh/manglik/kaal sarp, expensive/overpriced",
         "patterns": [
             r"\bpuja\b", r"\bpooja\b", r"\bremed(?:y|ies)\b", r"\bupay\b",
             r"\bpackage[s]?\b", r"\bgemstone\b", r"\bstone\b", r"\brudraksha\b",
@@ -115,15 +113,15 @@ PAIN_THEMES: dict[str, dict[str, Any]] = {
             r"\bstore\b", r"\border\b", r"\bdeliver(?:y|ed)?\b", r"\bsell(?:ing)?\b",
             r"\bupsell\b", r"\bbuy\b", r"\bshop\b", r"\bfear\b", r"\bscare\b",
             r"\bdosh(?:a)?\b", r"\bmanglik\b", r"\bkaal\s*sarp\b", r"\bblack\s*magic\b",
-            r"\bforce(?:d|s|ing)?\s*(?:me|us|to)?\b", r"\basking\s*(?:for)?\s*(?:more)?\s*money\b",
+            r"\basking\s*(?:for)?\s*(?:more)?\s*money\b",
             r"\bexpensive\b", r"\boverpriced\b", r"\btoo\s*costly\b", r"\bhigh\s*rate",
             r"पूजा", r"उपाय", r"रत्न", r"पैकेज", r"महंगा",
         ],
     },
-    "availability_tech": {
-        "label": "Emergency Chat Mismatch, Wait Times, Support & App Bugs",
-        "short_label": "Availability, Support & Bugs",
-        "business_impact": "Direct drop-off at peak intent: paid users hit offline astrologers, stuck queues, or zero support escalation.",
+    "availability_support_bugs": {
+        "name": "Unavailable/Emergency Chat, Wait-Time, Support & Bug Keywords",
+        "short_name": "Availability, Support & Bug Keywords",
+        "rule_summary": "Matches: emergency chat/call, not available/unavailable/offline/busy, wait/queue, customer care/support, no response/reply, crash/hang/freeze/stuck/bug/error/OTP/login, spam/delete account",
         "patterns": [
             r"\bemergency\s*(?:chat|call)\b", r"\bnot\s*available\b", r"\bunavailable\b",
             r"\boffline\b", r"\bbusy\b", r"\bwait(?:ing)?\s*(?:time|list|long|too|queue)\b",
@@ -139,36 +137,13 @@ PAIN_THEMES: dict[str, dict[str, Any]] = {
     },
 }
 
-# ── Redaction & Anonymisation ───────────────────────────────────────────────
-
-PHONE_RE = re.compile(r"(?:\+?91[\s\-]?)?[6-9]\d{9}\b|\b0\d{2,4}[\s\-]?\d{6,8}\b")
-EMAIL_RE = re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")
-UPI_RE = re.compile(r"\b[A-Za-z0-9._-]{3,}@(?:ok\w+|ybl|ibl|axl|paytm|upi|apl|sbi|hdfcbank|icici)\b", re.I)
-LONG_ID_RE = re.compile(r"\b\d{8,}\b")
-
-
-def anonymize_handle(prefix: str, raw_seed: str) -> str:
-    digest = hashlib.sha256(raw_seed.encode("utf-8", errors="ignore")).hexdigest()[:6].upper()
-    return f"{prefix} #{digest}"
-
-
-def redact_text(text: str) -> str:
-    if not text:
-        return ""
-    cleaned = UPI_RE.sub("[UPI REDACTED]", text)
-    cleaned = EMAIL_RE.sub("[EMAIL REDACTED]", cleaned)
-    cleaned = PHONE_RE.sub("[PHONE REDACTED]", cleaned)
-    cleaned = LONG_ID_RE.sub("[ID REDACTED]", cleaned)
-    cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return cleaned
-
 
 def classify_themes(text: str) -> list[str]:
     if not text:
         return []
     low = text.lower()
     matched = []
-    for key, cfg in PAIN_THEMES.items():
+    for key, cfg in THEME_RULES.items():
         for pat in cfg["patterns"]:
             if re.search(pat, low, flags=re.IGNORECASE):
                 matched.append(key)
@@ -176,19 +151,31 @@ def classify_themes(text: str) -> list[str]:
     return matched
 
 
-# ── Live Play Store Collection & Analysis ───────────────────────────────────
+def median_val(vals: list[float]) -> float | None:
+    if not vals:
+        return None
+    s = sorted(vals)
+    mid = len(s) // 2
+    return round(s[mid], 1) if len(s) % 2 else round((s[mid - 1] + s[mid]) / 2, 1)
 
-def collect_astrotalk(max_reviews: int = 1200) -> tuple[dict[str, Any], dict[str, Any]]:
-    print(f"[Play Store] Fetching app metadata for {APP_ID}...")
+
+def scrape_raw(max_reviews: int = 1200) -> dict[str, Any]:
+    """Step 1: Scrape raw metadata + verbatim reviews and save BEFORE processing."""
+    pull_now_utc = datetime.now(timezone.utc)
+    pull_ts_utc = pull_now_utc.strftime("%Y-%m-%d %H:%M:%S UTC")
+    read_date = pull_now_utc.strftime("%Y-%m-%d")
+
+    print(f"[Scrape] Fetching Play Store metadata for {APP_ID}...")
     app_info = gp_app(APP_ID, lang="en", country="in")
 
-    all_reviews: list[dict[str, Any]] = []
+    raw_batch: list[dict[str, Any]] = []
     token = None
     batch_size = 200
+    seen_ids: set[str] = set()
 
-    print(f"[Play Store] Fetching up to {max_reviews} newest reviews...")
-    while len(all_reviews) < max_reviews:
-        remaining = min(batch_size, max_reviews - len(all_reviews))
+    print(f"[Scrape] Fetching up to {max_reviews} newest reviews...")
+    while len(raw_batch) < max_reviews:
+        remaining = min(batch_size, max_reviews - len(raw_batch))
         batch, token = gp_reviews(
             APP_ID,
             lang="en",
@@ -199,320 +186,322 @@ def collect_astrotalk(max_reviews: int = 1200) -> tuple[dict[str, Any], dict[str
         )
         if not batch:
             break
-        all_reviews.extend(batch)
-        print(f"  collected {len(all_reviews)} reviews...")
+        for r in batch:
+            rid = str(r.get("reviewId") or "")
+            if rid and rid in seen_ids:
+                continue
+            if rid:
+                seen_ids.add(rid)
+            raw_batch.append(r)
+        print(f"  captured {len(raw_batch)} unique reviews...")
         if not token:
             break
         time.sleep(0.35)
 
-    total = len(all_reviews)
-    star_counts = Counter(int(r.get("score") or 0) for r in all_reviews)
-    avg_sample_rating = round(
-        sum(int(r.get("score") or 0) for r in all_reviews) / total, 2
-    ) if total else 0.0
+    # Preserve exact verbatim fields for every scraped review
+    reviews_out: list[dict[str, Any]] = []
+    for r in raw_batch:
+        at = r.get("at")
+        replied_at = r.get("repliedAt")
+        reply_text = r.get("replyContent")
+        has_reply = bool(reply_text and str(reply_text).strip())
+        ver = (r.get("reviewCreatedVersion") or r.get("appVersion") or "").strip() or None
+
+        latency_hrs = None
+        if has_reply and isinstance(replied_at, datetime) and isinstance(at, datetime):
+            diff = (replied_at - at).total_seconds() / 3600.0
+            if diff >= 0:
+                latency_hrs = round(diff, 2)
+
+        reviews_out.append({
+            "review_id": str(r.get("reviewId") or ""),
+            "score": int(r.get("score") or 0),
+            "date": at.strftime("%Y-%m-%d") if isinstance(at, datetime) else None,
+            "at_iso": at.isoformat() if isinstance(at, datetime) else None,
+            "text": r.get("content") if r.get("content") is not None else "",
+            "app_version": ver,
+            "has_reply": has_reply,
+            "reply_date": replied_at.strftime("%Y-%m-%d") if (has_reply and isinstance(replied_at, datetime)) else None,
+            "replied_at_iso": replied_at.isoformat() if (has_reply and isinstance(replied_at, datetime)) else None,
+            "reply_text": reply_text if has_reply else None,
+            "reply_latency_hrs": latency_hrs,
+            "thumbs_up": int(r.get("thumbsUpCount") or 0),
+        })
+
+    raw_payload = {
+        "source": SOURCE_LABEL,
+        "app_id": APP_ID,
+        "pull_timestamp_utc": pull_ts_utc,
+        "store_read_date": read_date,
+        "requested_count": max_reviews,
+        "captured_count": len(reviews_out),
+        "store_metadata": {
+            "title": app_info.get("title") or "Astrotalk - Talk to Astrologer",
+            "developer": app_info.get("developer") or "Astrology & Horoscope",
+            "score": round(float(app_info.get("score") or 0), 2),
+            "score_exact": float(app_info.get("score") or 0),
+            "ratings_total": int(app_info.get("ratings") or 0),
+            "reviews_total": int(app_info.get("reviews") or 0),
+            "installs": app_info.get("installs") or "100,000,000+",
+            "current_version": app_info.get("version") or "Unknown",
+        },
+        "reviews": reviews_out,
+    }
+    return raw_payload
+
+
+def compute_summary(raw: dict[str, Any]) -> dict[str, Any]:
+    """Step 2: Recompute every metric strictly from data/reviews.json."""
+    reviews = raw["reviews"]
+    total = len(reviews)
+    store = raw["store_metadata"]
+
+    # Tag themes on each review (in memory; also returned in review_themes map)
+    theme_map: dict[str, list[str]] = {}
+    for r in reviews:
+        theme_map[r["review_id"]] = classify_themes(r["text"])
+
+    score_sum = sum(r["score"] for r in reviews)
+    sample_avg = round(score_sum / total, 2) if total else 0.0
+    gap_to_headline = round(sample_avg - store["score"], 2)
+
+    star_counts = Counter(r["score"] for r in reviews)
+    star_replied = Counter(r["score"] for r in reviews if r["has_reply"])
 
     one_star_count = star_counts.get(1, 0)
-    low_star_count = star_counts.get(1, 0) + star_counts.get(2, 0)
-    one_star_share = round((one_star_count / total) * 100, 1) if total else 0.0
-    low_star_share = round((low_star_count / total) * 100, 1) if total else 0.0
+    two_star_count = star_counts.get(2, 0)
+    low_star_count = one_star_count + two_star_count
+    high_star_count = star_counts.get(4, 0) + star_counts.get(5, 0)
 
-    # Determine date span & best trend granularity
-    dates = [r["at"] for r in all_reviews if isinstance(r.get("at"), datetime)]
-    min_dt = min(dates).strftime("%Y-%m-%d") if dates else "Unknown"
-    max_dt = max(dates).strftime("%Y-%m-%d") if dates else "Unknown"
+    one_star_share_pct = round((one_star_count / total) * 100, 1) if total else 0.0
+    low_star_share_pct = round((low_star_count / total) * 100, 1) if total else 0.0
 
-    distinct_months = {d.strftime("%Y-%m") for d in dates}
-    distinct_weeks = {f"{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}" for d in dates}
+    # Date span
+    valid_dates = sorted(r["date"] for r in reviews if r["date"])
+    date_from = valid_dates[0] if valid_dates else "Unknown"
+    date_to = valid_dates[-1] if valid_dates else "Unknown"
 
-    if len(distinct_months) >= 4:
-        granularity = "Monthly"
-        bucket_fn = lambda d: d.strftime("%Y-%m")
-        max_buckets = 12
-    elif len(distinct_weeks) >= 5:
-        granularity = "Weekly"
-        bucket_fn = lambda d: f"{d.isocalendar()[0]}-W{d.isocalendar()[1]:02d}"
-        max_buckets = 12
-    else:
-        granularity = "Daily"
-        bucket_fn = lambda d: d.strftime("%b %d")
-        max_buckets = 14
+    # Daily trend (last 14 active days or all days in span)
+    by_day: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for r in reviews:
+        if r["date"]:
+            by_day[r["date"]].append(r)
 
-    bucket_scores: dict[str, list[int]] = defaultdict(list)
-    bucket_sort_key: dict[str, str] = {}
-    bucket_versions: dict[str, Counter] = defaultdict(Counter)
-    version_scores: dict[str, list[int]] = defaultdict(list)
-
-    theme_counts_low: Counter = Counter()
-    theme_counts_1star: Counter = Counter()
-    theme_replied_low: Counter = Counter()
-    theme_quotes: dict[str, list[dict[str, Any]]] = defaultdict(list)
-    quote_pool: list[dict[str, Any]] = []
-
-    # Reply-SLA tracking
-    star_replied: Counter = Counter()
-    reply_latencies_all: list[float] = []
-    reply_latencies_low: list[float] = []
-    reply_latencies_high: list[float] = []
-    unanswered_wallet_quotes: list[dict[str, Any]] = []
-    sample_positive_replies: list[dict[str, Any]] = []
-
-    for idx, r in enumerate(all_reviews):
-        score = int(r.get("score") or 0)
-        at = r.get("at")
-        dt_str = at.strftime("%Y-%m-%d") if isinstance(at, datetime) else ""
-        version = (r.get("reviewCreatedVersion") or r.get("appVersion") or "").strip() or "Unknown"
-        raw_text = (r.get("content") or "").strip()
-        redacted = redact_text(raw_text)
-        thumbs = int(r.get("thumbsUpCount") or 0)
-
-        reply_content = (r.get("replyContent") or "").strip()
-        replied = bool(reply_content)
-        replied_at = r.get("repliedAt")
-        latency_hrs = None
-        if replied and isinstance(replied_at, datetime) and isinstance(at, datetime):
-            diff_hrs = (replied_at - at).total_seconds() / 3600.0
-            if diff_hrs >= 0:
-                latency_hrs = round(diff_hrs, 1)
-                reply_latencies_all.append(latency_hrs)
-                if score <= 2:
-                    reply_latencies_low.append(latency_hrs)
-                elif score >= 4:
-                    reply_latencies_high.append(latency_hrs)
-
-        if replied:
-            star_replied[score] += 1
-            if score >= 4 and len(sample_positive_replies) < 4 and len(redacted) >= 20:
-                sample_positive_replies.append({
-                    "author": anonymize_handle("User", f"{r.get('reviewId', idx)}-{dt_str}"),
-                    "rating": score,
-                    "date": dt_str,
-                    "user_text": redacted[:160] + ("…" if len(redacted) > 160 else ""),
-                    "reply_text": redact_text(reply_content)[:200] + ("…" if len(reply_content) > 200 else ""),
-                    "latency_hrs": latency_hrs,
-                })
-
-        if isinstance(at, datetime):
-            b_label = bucket_fn(at)
-            bucket_scores[b_label].append(score)
-            # Keep earliest ISO date for chronological sorting
-            iso_k = at.strftime("%Y-%m-%d")
-            if b_label not in bucket_sort_key or iso_k < bucket_sort_key[b_label]:
-                bucket_sort_key[b_label] = iso_k
-            if version != "Unknown":
-                bucket_versions[b_label][version] += 1
-
-        if version != "Unknown":
-            version_scores[version].append(score)
-
-        themes = classify_themes(redacted)
-        if score <= 2:
-            for t in themes:
-                theme_counts_low[t] += 1
-                if score == 1:
-                    theme_counts_1star[t] += 1
-                if replied:
-                    theme_replied_low[t] += 1
-
-            if len(redacted) >= 22:
-                handle = anonymize_handle("User", f"{r.get('reviewId', idx)}-{dt_str}")
-                item = {
-                    "id": f"AT-{idx+1:04d}",
-                    "author": handle,
-                    "rating": score,
-                    "date": dt_str,
-                    "version": version,
-                    "thumbs_up": thumbs,
-                    "replied": replied,
-                    "reply_latency_hrs": latency_hrs,
-                    "themes": themes if themes else ["other"],
-                    "text": redacted[:380] + ("…" if len(redacted) > 380 else ""),
-                }
-                quote_pool.append(item)
-                for t in themes:
-                    theme_quotes[t].append(item)
-                if not replied and "wallet_refund" in themes and len(redacted) >= 35:
-                    unanswered_wallet_quotes.append(item)
-
-    # Chronological trend series
-    sorted_buckets = sorted(bucket_scores.keys(), key=lambda k: bucket_sort_key[k])[-max_buckets:]
     trend_series = []
-    for b in sorted_buckets:
-        scores = bucket_scores[b]
-        top_ver = bucket_versions[b].most_common(1)[0][0] if bucket_versions[b] else "Unknown"
+    for d in sorted(by_day.keys())[-14:]:
+        items = by_day[d]
+        vers = Counter(i["app_version"] for i in items if i["app_version"])
+        dom_ver = vers.most_common(1)[0][0] if vers else "Unattributed"
+        one_c = sum(1 for i in items if i["score"] == 1)
         trend_series.append({
-            "period": b,
-            "avg_rating": round(sum(scores) / len(scores), 2),
-            "count": len(scores),
-            "one_star_pct": round(sum(1 for s in scores if s == 1) / len(scores) * 100, 1),
-            "dominant_version": top_ver,
+            "date": d,
+            "count": len(items),
+            "avg_rating": round(sum(i["score"] for i in items) / len(items), 2),
+            "one_star_count": one_c,
+            "one_star_pct": round((one_c / len(items)) * 100, 1),
+            "dominant_version": dom_ver,
         })
 
-    # Version stats (versions with >= 10 reviews)
-    version_stats = []
-    for ver, scores in version_scores.items():
-        if len(scores) >= 10:
-            version_stats.append({
-                "version": ver,
-                "count": len(scores),
-                "avg_rating": round(sum(scores) / len(scores), 2),
-                "one_star_pct": round(sum(1 for s in scores if s == 1) / len(scores) * 100, 1),
-            })
-    version_stats.sort(key=lambda x: x["count"], reverse=True)
-
-    # Sort quote pools
-    quote_pool.sort(key=lambda x: (x["thumbs_up"], len(x["text"]), x["date"]), reverse=True)
-    featured_quotes = quote_pool[:140]
-
-    unanswered_wallet_quotes.sort(key=lambda x: (x["date"], x["thumbs_up"], len(x["text"])), reverse=True)
-
-    # Theme breakdown
-    theme_breakdown = []
-    for key, cfg in PAIN_THEMES.items():
-        cnt_low = theme_counts_low.get(key, 0)
-        cnt_1 = theme_counts_1star.get(key, 0)
-        rep_low = theme_replied_low.get(key, 0)
-        unans_low = cnt_low - rep_low
-        pct_of_low = round((cnt_low / low_star_count) * 100, 1) if low_star_count else 0.0
-        reply_rate_theme = round((rep_low / cnt_low) * 100, 1) if cnt_low else 0.0
-        top_q = sorted(
-            theme_quotes.get(key, []),
-            key=lambda x: (x["thumbs_up"], len(x["text"]), x["date"]),
-            reverse=True,
-        )[:4]
-        theme_breakdown.append({
-            "key": key,
-            "label": cfg["label"],
-            "short_label": cfg["short_label"],
-            "business_impact": cfg["business_impact"],
-            "low_star_mentions": cnt_low,
-            "one_star_mentions": cnt_1,
-            "replied_low_star": rep_low,
-            "unanswered_low_star": unans_low,
-            "reply_rate_pct": reply_rate_theme,
-            "pct_of_low_star": pct_of_low,
-            "top_quotes": top_q,
-        })
-    theme_breakdown.sort(key=lambda x: x["low_star_mentions"], reverse=True)
-
-    # Reply SLA summary
-    total_replied = sum(star_replied.values())
-    low_replied = star_replied.get(1, 0) + star_replied.get(2, 0)
-    high_count = star_counts.get(4, 0) + star_counts.get(5, 0)
-    high_replied = star_replied.get(4, 0) + star_replied.get(5, 0)
-
-    def median_val(vals: list[float]) -> float | None:
-        if not vals:
-            return None
-        s = sorted(vals)
-        mid = len(s) // 2
-        return round(s[mid], 1) if len(s) % 2 else round((s[mid - 1] + s[mid]) / 2, 1)
-
+    # Reply-SLA by star band
     reply_by_star = []
     for s in range(1, 6):
         c = star_counts.get(s, 0)
         rep = star_replied.get(s, 0)
+        lats = [r["reply_latency_hrs"] for r in reviews if r["score"] == s and r["reply_latency_hrs"] is not None]
         reply_by_star.append({
             "star": s,
             "total": c,
             "replied": rep,
             "unanswered": c - rep,
             "reply_rate_pct": round((rep / c) * 100, 1) if c else 0.0,
+            "median_reply_hrs": median_val(lats),
+            "latency_sample_n": len(lats),
         })
 
-    playstore_data = {
-        "data_source": "live",
-        "app_id": APP_ID,
-        "app_title": app_info.get("title") or "Astrotalk - Talk to Astrologer",
-        "developer": app_info.get("developer") or "Astrotalk (CodeYeti Software Solutions)",
-        "store_score": round(float(app_info.get("score") or 0), 2),
-        "store_ratings_total": int(app_info.get("ratings") or 0),
-        "store_reviews_total": int(app_info.get("reviews") or 0),
-        "installs": app_info.get("installs") or "100,000,000+",
-        "current_version": app_info.get("version") or "Latest",
-        "sample_size": total,
-        "date_range": {"from": min_dt, "to": max_dt},
-        "sample_avg_rating": avg_sample_rating,
-        "one_star_count": one_star_count,
-        "one_star_share_pct": one_star_share,
-        "low_star_count": low_star_count,
-        "low_star_share_pct": low_star_share,
-        "star_distribution": {str(i): star_counts.get(i, 0) for i in range(1, 6)},
-        "trend_granularity": granularity,
-        "trend_series": trend_series,
-        "version_stats": version_stats[:10],
-        "themes": theme_breakdown,
-        "quotes": featured_quotes,
-    }
+    total_replied = sum(star_replied.values())
+    low_replied = star_replied.get(1, 0) + star_replied.get(2, 0)
+    high_replied = star_replied.get(4, 0) + star_replied.get(5, 0)
 
-    reply_sla_data = {
-        "data_source": "live",
-        "sample_size": total,
-        "total_replied": total_replied,
-        "overall_reply_rate_pct": round((total_replied / total) * 100, 1) if total else 0.0,
-        "low_star_total": low_star_count,
-        "low_star_replied": low_replied,
-        "low_star_unanswered": low_star_count - low_replied,
-        "low_star_reply_rate_pct": round((low_replied / low_star_count) * 100, 1) if low_star_count else 0.0,
-        "high_star_total": high_count,
-        "high_star_replied": high_replied,
-        "high_star_reply_rate_pct": round((high_replied / high_count) * 100, 1) if high_count else 0.0,
-        "median_reply_hrs_all": median_val(reply_latencies_all),
-        "median_reply_hrs_low": median_val(reply_latencies_low),
-        "median_reply_hrs_high": median_val(reply_latencies_high),
+    all_lats = [r["reply_latency_hrs"] for r in reviews if r["reply_latency_hrs"] is not None]
+    low_lats = [r["reply_latency_hrs"] for r in reviews if r["score"] <= 2 and r["reply_latency_hrs"] is not None]
+    high_lats = [r["reply_latency_hrs"] for r in reviews if r["score"] >= 4 and r["reply_latency_hrs"] is not None]
+
+    # Theme counts over 1★–2★ reviews AND over all reviews (both denominators explicit!)
+    low_reviews = [r for r in reviews if r["score"] <= 2]
+    themes_out = []
+    for key, cfg in THEME_RULES.items():
+        low_matches = [r for r in low_reviews if key in theme_map[r["review_id"]]]
+        all_matches = [r for r in reviews if key in theme_map[r["review_id"]]]
+        one_star_matches = [r for r in low_matches if r["score"] == 1]
+        replied_low = sum(1 for r in low_matches if r["has_reply"])
+        themes_out.append({
+            "key": key,
+            "name": cfg["name"],
+            "short_name": cfg["short_name"],
+            "rule_summary": cfg["rule_summary"],
+            "low_star_mentions": len(low_matches),
+            "low_star_denominator": low_star_count,
+            "pct_of_low_star": round((len(low_matches) / low_star_count) * 100, 1) if low_star_count else 0.0,
+            "one_star_mentions": len(one_star_matches),
+            "all_reviews_mentions": len(all_matches),
+            "all_reviews_denominator": total,
+            "pct_of_all_reviews": round((len(all_matches) / total) * 100, 1) if total else 0.0,
+            "replied_low_star": replied_low,
+            "unanswered_low_star": len(low_matches) - replied_low,
+            "reply_rate_low_pct": round((replied_low / len(low_matches)) * 100, 1) if low_matches else 0.0,
+        })
+    themes_out.sort(key=lambda x: x["low_star_mentions"], reverse=True)
+
+    # Version table — MUST sum to 100% of total captured reviews!
+    by_ver: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    unattributed: list[dict[str, Any]] = []
+    for r in reviews:
+        if r["app_version"]:
+            by_ver[r["app_version"]].append(r)
+        else:
+            unattributed.append(r)
+
+    sorted_vers = sorted(by_ver.items(), key=lambda kv: -len(kv[1]))
+    top_vers = sorted_vers[:8]
+    tail_vers = sorted_vers[8:]
+
+    version_rows = []
+    for ver, items in top_vers:
+        one_c = sum(1 for i in items if i["score"] == 1)
+        rep_c = sum(1 for i in items if i["has_reply"])
+        version_rows.append({
+            "version": ver,
+            "filter_type": "exact",
+            "count": len(items),
+            "share_pct": round((len(items) / total) * 100, 1) if total else 0.0,
+            "avg_rating": round(sum(i["score"] for i in items) / len(items), 2),
+            "one_star_count": one_c,
+            "one_star_pct": round((one_c / len(items)) * 100, 1),
+            "replied_count": rep_c,
+        })
+
+    if tail_vers:
+        tail_items = [i for _, lst in tail_vers for i in lst]
+        one_c = sum(1 for i in tail_items if i["score"] == 1)
+        rep_c = sum(1 for i in tail_items if i["has_reply"])
+        version_rows.append({
+            "version": f"Other versions ({len(tail_vers)} versions combined)",
+            "filter_type": "other_versions",
+            "other_version_list": [v for v, _ in tail_vers],
+            "count": len(tail_items),
+            "share_pct": round((len(tail_items) / total) * 100, 1) if total else 0.0,
+            "avg_rating": round(sum(i["score"] for i in tail_items) / len(tail_items), 2),
+            "one_star_count": one_c,
+            "one_star_pct": round((one_c / len(tail_items)) * 100, 1),
+            "replied_count": rep_c,
+        })
+
+    if unattributed:
+        one_c = sum(1 for i in unattributed if i["score"] == 1)
+        rep_c = sum(1 for i in unattributed if i["has_reply"])
+        version_rows.append({
+            "version": "Unattributed (no version shown on Play Store)",
+            "filter_type": "unattributed",
+            "count": len(unattributed),
+            "share_pct": round((len(unattributed) / total) * 100, 1) if total else 0.0,
+            "avg_rating": round(sum(i["score"] for i in unattributed) / len(unattributed), 2),
+            "one_star_count": one_c,
+            "one_star_pct": round((one_c / len(unattributed)) * 100, 1),
+            "replied_count": rep_c,
+        })
+
+    # Verify version sum == total
+    version_sum = sum(row["count"] for row in version_rows)
+    assert version_sum == total, f"Version sum {version_sum} != total {total}"
+
+    return {
+        "source": raw["source"],
+        "app_id": raw["app_id"],
+        "pull_timestamp_utc": raw["pull_timestamp_utc"],
+        "store_read_date": raw["store_read_date"],
+        "captured_count": total,
+        "date_range": {"from": date_from, "to": date_to},
+        "official_support": OFFICIAL_SUPPORT,
+        "store_metadata": store,
+        "calculated_metrics": {
+            "score_sum": score_sum,
+            "sample_avg_rating": sample_avg,
+            "gap_to_headline": gap_to_headline,
+            "one_star_count": one_star_count,
+            "one_star_share_pct": one_star_share_pct,
+            "low_star_count": low_star_count,
+            "low_star_share_pct": low_star_share_pct,
+            "high_star_count": high_star_count,
+            "total_replied": total_replied,
+            "overall_reply_rate_pct": round((total_replied / total) * 100, 1) if total else 0.0,
+            "low_star_replied": low_replied,
+            "low_star_unanswered": low_star_count - low_replied,
+            "low_star_reply_rate_pct": round((low_replied / low_star_count) * 100, 1) if low_star_count else 0.0,
+            "high_star_replied": high_replied,
+            "high_star_reply_rate_pct": round((high_replied / high_star_count) * 100, 1) if high_star_count else 0.0,
+            "median_reply_hrs_all": median_val(all_lats),
+            "median_reply_hrs_all_n": len(all_lats),
+            "median_reply_hrs_low": median_val(low_lats),
+            "median_reply_hrs_low_n": len(low_lats),
+            "median_reply_hrs_high": median_val(high_lats),
+            "median_reply_hrs_high_n": len(high_lats),
+        },
         "reply_by_star": reply_by_star,
-        "theme_sla": [
-            {
-                "key": t["key"],
-                "short_label": t["short_label"],
-                "label": t["label"],
-                "low_star_mentions": t["low_star_mentions"],
-                "replied_low_star": t["replied_low_star"],
-                "unanswered_low_star": t["unanswered_low_star"],
-                "reply_rate_pct": t["reply_rate_pct"],
-            }
-            for t in theme_breakdown
-        ],
-        "unanswered_wallet_complaints": unanswered_wallet_quotes[:15],
-        "sample_positive_replies": sample_positive_replies,
+        "trend_series": trend_series,
+        "themes": themes_out,
+        "version_table": {
+            "rows": version_rows,
+            "total_count": version_sum,
+        },
+        "review_themes": theme_map,
     }
-
-    return playstore_data, reply_sla_data
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Collect live Astrotalk Play Store reviews & Reply-SLA audit.")
-    parser.add_argument("--max-reviews", type=int, default=1200, help="Max Play Store reviews to pull.")
+    parser = argparse.ArgumentParser(description="Scrape raw verbatim Astrotalk Play Store reviews and recompute audit metrics.")
+    parser.add_argument("--max-reviews", type=int, default=1200, help="Max newest reviews to scrape.")
     args = parser.parse_args()
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
-    playstore, reply_sla = collect_astrotalk(max_reviews=args.max_reviews)
+    # 1. Scrape and save RAW data/reviews.json FIRST before any processing
+    raw = scrape_raw(max_reviews=args.max_reviews)
+    reviews_path = DATA_DIR / "reviews.json"
+    reviews_path.write_text(json.dumps(raw, indent=2, ensure_ascii=False))
+    print(f"\n[Saved Raw] {reviews_path} ({raw['captured_count']} verbatim reviews)")
 
-    meta = {
-        "generated_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
-        "prepared_by": "Lakshay Papneja",
-        "target_company": "Astrotalk (Astrotalk Services Pvt. Ltd.)",
-        "official_support": OFFICIAL_SUPPORT,
-        "data_source": "live",
-    }
+    # 2. Remove stale legacy files if present so there is one source of truth
+    for legacy in ["playstore.json", "reply_sla.json", "meta.json"]:
+        p = DATA_DIR / legacy
+        if p.exists():
+            p.unlink()
 
-    (DATA_DIR / "playstore.json").write_text(json.dumps(playstore, indent=2, ensure_ascii=False))
-    (DATA_DIR / "reply_sla.json").write_text(json.dumps(reply_sla, indent=2, ensure_ascii=False))
-    (DATA_DIR / "meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False))
+    # 3. Recompute everything strictly from raw data/reviews.json
+    reloaded = json.loads(reviews_path.read_text())
+    summary = compute_summary(reloaded)
+    summary_path = DATA_DIR / "summary.json"
+    summary_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False))
+    print(f"[Saved Summary] {summary_path}")
 
-    print("\n[Done] Generated 100% Live Data:")
-    print(
-        f"  - {DATA_DIR / 'playstore.json'} "
-        f"({playstore['sample_size']} reviews, {playstore['date_range']['from']} → {playstore['date_range']['to']}, "
-        f"avg {playstore['sample_avg_rating']}★ vs {playstore['store_score']}★ store, 1★={playstore['one_star_share_pct']}%)"
-    )
-    print(
-        f"  - {DATA_DIR / 'reply_sla.json'} "
-        f"(overall reply={reply_sla['overall_reply_rate_pct']}%, "
-        f"1-2★ reply={reply_sla['low_star_reply_rate_pct']}% [{reply_sla['low_star_replied']}/{reply_sla['low_star_total']}], "
-        f"4-5★ reply={reply_sla['high_star_reply_rate_pct']}%)"
-    )
-    print(f"  - {DATA_DIR / 'meta.json'}")
+    cm = summary["calculated_metrics"]
+    st = summary["store_metadata"]
+    print("\n=== RECOMPUTED AUDIT SUMMARY ===")
+    print(f"Pull timestamp : {summary['pull_timestamp_utc']}")
+    print(f"Captured count : {summary['captured_count']} ({summary['date_range']['from']} → {summary['date_range']['to']})")
+    print(f"Headline store : {st['score']}★ ({st['ratings_total']:,} ratings, {st['reviews_total']:,} reviews, read {summary['store_read_date']})")
+    print(f"Scraped avg    : {cm['sample_avg_rating']}★ ({cm['score_sum']}/{summary['captured_count']}), gap {cm['gap_to_headline']:+.2f}★")
+    print(f"1★ share       : {cm['one_star_count']} of {summary['captured_count']} ({cm['one_star_share_pct']}%)")
+    print(f"1★–2★ share    : {cm['low_star_count']} of {summary['captured_count']} ({cm['low_star_share_pct']}%)")
+    print(f"Replies (all)  : {cm['total_replied']} of {summary['captured_count']} ({cm['overall_reply_rate_pct']}%) | median {cm['median_reply_hrs_all']}h (n={cm['median_reply_hrs_all_n']})")
+    print(f"Replies (1–2★) : {cm['low_star_replied']} of {cm['low_star_count']} ({cm['low_star_reply_rate_pct']}%)")
+    print(f"Replies (4–5★) : {cm['high_star_replied']} of {cm['high_star_count']} ({cm['high_star_reply_rate_pct']}%)")
+    print(f"Version sum    : {summary['version_table']['total_count']} == {summary['captured_count']}")
+    print("\nReply by star:")
+    for r in summary["reply_by_star"]:
+        print(f"  {r['star']}★: {r['replied']} of {r['total']} ({r['reply_rate_pct']}%) | median {r['median_reply_hrs']}h")
+    print("\nThemes (over 1★–2★):")
+    for t in summary["themes"]:
+        print(f"  {t['name']}: {t['low_star_mentions']} of {t['low_star_denominator']} ({t['pct_of_low_star']}%) | all={t['all_reviews_mentions']}/{t['all_reviews_denominator']} ({t['pct_of_all_reviews']}%)")
 
 
 if __name__ == "__main__":
