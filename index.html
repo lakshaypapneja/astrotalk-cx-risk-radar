@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astrotalk Trust &amp; Conversion Radar — Live Public-Data Audit</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-block">
+        <h1>
+          <span class="brand-dot"></span>
+          Astrotalk Trust &amp; Conversion Radar
+        </h1>
+        <p class="brand-sub">
+          100% Live Public-Data CX, Reply-SLA &amp; Retention Audit for <strong>Astrotalk</strong> Leadership · Prepared by Lakshay Papneja
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <span id="badge-playstore" class="badge badge-live">Play Store: Loading…</span>
+        <span id="badge-sla" class="badge badge-danger-dark">1★–2★ Replies: Loading…</span>
+        <button class="btn btn-primary" onclick="window.print()">Download PDF Summary</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer">
+    <div class="disclaimer-inner">
+      <span>
+        <strong>Independent Public-Data Analysis:</strong> Not affiliated with, sponsored by, or endorsed by Astrotalk (Astrotalk Services Pvt. Ltd.). All reviewer handles anonymised &amp; PII/UPI IDs redacted.
+      </span>
+      <span>
+        Verified Astrotalk Support: <strong>+91 92666 82373</strong> (WhatsApp) · <a href="mailto:contact@astrotalk.com">contact@astrotalk.com</a> ·
+        <a href="https://play.google.com/store/apps/details?id=com.astrotalk" target="_blank" rel="noopener">com.astrotalk</a>
+      </span>
+    </div>
+  </div>
+
+  <nav class="tabs-wrap" aria-label="Dashboard Sections">
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="app">1. App Friction &amp; Conversion Leakage (Live)</button>
+      <button class="tab-btn" data-tab="sla">2. Public Reply-SLA &amp; Astrologer Radar (Live)</button>
+      <button class="tab-btn" data-tab="cure">3. Top 5 Fixes + 2 Interactive Prototypes</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LIVE PLAY STORE TEARDOWN -->
+    <section id="tab-app" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h2>Astrotalk App Friction (<code>com.astrotalk</code>)</h2>
+          <p id="app-subtitle">Live public Google Play Store reviews classified into Free→Paid conversion &amp; retention drivers.</p>
+        </div>
+        <span class="badge badge-light-live" id="app-updated-pill">100% Live Public Data</span>
+      </div>
+
+      <div class="insight-banner" id="headline-gap-banner">
+        <div>
+          <strong>Executive Signal:</strong> Loading Play Store headline vs. recent review gap…
+        </div>
+        <span class="badge badge-live">Conversion &amp; Trust Lens</span>
+      </div>
+
+      <div class="kpi-grid" id="app-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 id="trend-chart-title">Daily Rating &amp; 1★ Surge Trend</h3>
+          <p class="card-sub">Average rating (gold) vs. 1★ share % (red) across recent active periods, annotated with dominant app version.</p>
+          <div class="chart-box"><canvas id="chart-trend"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>5 Conversion &amp; Trust Pain Themes (1★–2★ Reviews)</h3>
+          <p class="card-sub">Direct mentions in low-star Play Store reviews. One review can flag multiple pain points.</p>
+          <div class="chart-box"><canvas id="chart-themes"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>App Version Release Impact</h3>
+        <p class="card-sub">Most reviewed recent versions of <code>com.astrotalk</code> showing where 1★ friction spiked or stabilized.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>App Version</th>
+                <th>Sample Reviews</th>
+                <th>Avg Rating</th>
+                <th>1★ Share %</th>
+                <th>Release Health</th>
+              </tr>
+            </thead>
+            <tbody id="version-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live Anonymised 1★–2★ User Reviews</h3>
+        <p class="card-sub">Filter by pain theme or search keywords (e.g., <em>wallet, refund, UPI, free chat, AI, emergency, puja</em>).</p>
+        <div class="filter-bar">
+          <input type="text" id="quote-search" class="input" placeholder="Search user complaints (e.g., recharge, refund, AI, free chat, fake)…" />
+          <select id="quote-theme-filter" class="select">
+            <option value="all">All Pain Themes</option>
+          </select>
+          <span id="quote-count-label" class="badge badge-light-live">0 quotes</span>
+        </div>
+        <div class="quotes-grid" id="quotes-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PUBLIC REPLY-SLA & ASTROLOGER QUALITY RADAR -->
+    <section id="tab-sla" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Public Reply-SLA &amp; Wallet Refund Trust Audit</h2>
+          <p>Live measurement of who Astrotalk responds to publicly on Google Play — and the revenue-at-risk left unanswered.</p>
+        </div>
+        <span class="badge badge-danger" id="sla-alert-pill">Live Reply-SLA Audit</span>
+      </div>
+
+      <div class="insight-banner insight-danger" id="sla-smoking-gun">
+        <div>
+          <strong>Smoking-Gun Finding:</strong> Loading developer reply asymmetry…
+        </div>
+        <span class="badge badge-danger-dark">Trust Leakage</span>
+      </div>
+
+      <div class="kpi-grid" id="sla-kpis"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Public Developer Reply Rate by Star Rating</h3>
+          <p class="card-sub">Share of live reviews receiving an official Astrotalk Play Store reply — grouped 1★ to 5★.</p>
+          <div class="chart-box"><canvas id="chart-reply-star"></canvas></div>
+        </div>
+        <div class="card">
+          <h3>Unanswered 1★–2★ Complaints by Pain Theme</h3>
+          <p class="card-sub">Public complaints left with zero developer response — led by Wallet/Billing and AI/Quality distrust.</p>
+          <div class="chart-box"><canvas id="chart-theme-unanswered"></canvas></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live Unanswered Wallet, UPI &amp; Refund Complaints (1★–2★)</h3>
+        <p class="card-sub">Recent paying users reporting uncredited recharges, deductions, or failed sessions with <strong>no public Play Store reply</strong>.</p>
+        <div class="quotes-grid" id="unanswered-wallet-list"></div>
+      </div>
+
+      <!-- PHASE 2 PITCH: ASTROLOGER QUALITY RADAR -->
+      <div class="card pitch-card">
+        <div class="pitch-header">
+          <div>
+            <span class="badge badge-light-gold">Phase 2 Engagement Pitch · Internal Telemetry</span>
+            <h3>Astrologer Quality &amp; Churn-Risk Radar (Unlock with Internal Session Data)</h3>
+            <p class="card-sub">Public reviews already surface the 4 supply-side patterns driving user churn. Connecting this radar to internal session logs turns guesswork into automated astrologer QA:</p>
+          </div>
+        </div>
+        <div class="pitch-grid" id="astro-radar-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TOP 5 QUICK FIXES + 2 INTERACTIVE PROTOTYPES -->
+    <section id="tab-cure" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>Top 5 Quick Fixes + 2 Clickable Prototypes (The Cure)</h2>
+          <p>30-day fixes mapped directly to live Play Store pain — plus a Retention Bot and a City-Wise SEO Growth Hook you can test live below.</p>
+        </div>
+      </div>
+
+      <div class="fixes-grid" id="quick-fixes-grid"></div>
+
+      <div class="grid-2">
+        <!-- PROTOTYPE A: 1-TAP WALLET & SESSION INSTANT CREDIT BOT -->
+        <div class="card">
+          <div class="proto-tag-row">
+            <span class="badge badge-light-live">Prototype A · Retention &amp; Trust</span>
+            <span class="badge badge-light-gold">Fixes #1 Wallet &amp; Emergency Chat Pain</span>
+          </div>
+          <h3>1-Tap Wallet &amp; Disconnected-Session Resolver</h3>
+          <p class="card-sub">Auto-verifies uncredited UPI recharges &amp; failed emergency chats in &lt;15 seconds, issuing instant wallet credit under ₹200 instead of losing a paying user to a 1★ review. Click a scenario:</p>
+
+          <div class="wa-shell">
+            <div class="wa-header">
+              <div>
+                <div class="wa-title">Astrotalk Instant Care (Auto-Credit Bot)</div>
+                <div class="wa-status">Online · 24×7 UPI &amp; Session SLA Resolver Prototype</div>
+              </div>
+              <button class="btn btn-ghost-light" id="bot-reset-btn">Reset</button>
+            </div>
+            <div class="wa-messages" id="bot-messages"></div>
+            <div class="wa-actions" id="bot-actions">
+              <button class="wa-btn" data-flow="upi">1. ₹100 UPI Paid, Wallet Not Credited</button>
+              <button class="wa-btn" data-flow="emergency">2. Paid Emergency Chat, Astrologer Offline</button>
+              <button class="wa-btn" data-flow="firstchat">3. 1st Free Chat Cut Off Mid-Answer</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROTOTYPE B: CITY-WISE FREE DAILY HOROSCOPE & PANCHANG SEO HOOK -->
+        <div class="card">
+          <div class="proto-tag-row">
+            <span class="badge badge-light-gold">Prototype B · SEO Acquisition Hook</span>
+            <span class="badge badge-light-live">Organic Traffic → ₹1/Min First-Chat CTA</span>
+          </div>
+          <h3>City-Wise Daily Panchang &amp; Horoscope Lead Engine</h3>
+          <p class="card-sub">Programmatic SEO landing widget targeting 500+ Indian cities (<em>"Today Shubh Muhurat Delhi", "Aaj ka Rashifal Jaipur"</em>) — ends in a high-intent, zero-stall first-chat CTA.</p>
+
+          <div class="seo-controls">
+            <select id="seo-city" class="select">
+              <option value="delhi">Delhi NCR (Noida / Gurgaon)</option>
+              <option value="mumbai">Mumbai</option>
+              <option value="bengaluru">Bengaluru</option>
+              <option value="jaipur">Jaipur</option>
+              <option value="lucknow">Lucknow</option>
+              <option value="pune">Pune</option>
+            </select>
+            <select id="seo-rashi" class="select">
+              <option value="aries">Mesh (Aries) ♈</option>
+              <option value="taurus">Vrishabh (Taurus) ♉</option>
+              <option value="gemini">Mithun (Gemini) ♊</option>
+              <option value="cancer">Kark (Cancer) ♋</option>
+              <option value="leo">Simha (Leo) ♌</option>
+              <option value="virgo">Kanya (Virgo) ♍</option>
+              <option value="libra">Tula (Libra) ♎</option>
+              <option value="scorpio">Vrishchik (Scorpio) ♏</option>
+            </select>
+            <button class="btn btn-primary" id="seo-generate-btn">Preview SEO Card</button>
+          </div>
+
+          <div id="seo-preview-output" class="seo-card"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span id="footer-meta">Generated from 100% live public Google Play data · Prepared by Lakshay Papneja</span>
+    <span>Independent public-data prototype for Astrotalk executive review.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
