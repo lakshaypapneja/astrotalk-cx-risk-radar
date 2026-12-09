@@ -18,10 +18,12 @@
   "store_metadata": {
     "title": "Astrotalk - Talk to Astrologer",
     "developer": "Astrology & Horoscope",
+    "listing_score_display": "4.6",
+    "listing_reviews_display": "1.77M reviews",
     "score": 4.63,
-    "score_exact": 4.6260524,
+    "score_exact": 4.62605,
     "ratings_total": 1770927,
-    "reviews_total": 285730,
+    "reviews_total": 285732,
     "installs": "100,000,000+",
     "current_version": "1.1.548"
   },
@@ -2102,5 +2104,34 @@
     "13d2c75c-4a62-4d17-bca7-971cc3091913": [],
     "9fc53292-3206-421f-8345-0407e92de63d": [],
     "098824fa-21ca-48e5-9754-c8ce774134ec": []
+  },
+  "store_read_timestamp_utc": "2026-12-09 12:37:49 UTC",
+  "five_star_reply_breakdown": {
+    "total_five_star": 834,
+    "replied_total": 122,
+    "replied_pct": 14.6,
+    "pinned_featured_top20_ids": [
+      "dc5e2a31-6ded-442f-8cf9-57e4d431035d",
+      "5c8b3f15-a099-49e8-984e-be33017df16c",
+      "a88d177f-1f17-4bad-83d7-7c3a2e424374",
+      "c028d0a8-5811-4e9a-971f-4c646cd5705b",
+      "ffeb93a2-3318-45b7-a842-b4beb885a1ce",
+      "7e1aa1f5-7706-44c4-b420-6b3c7118b038",
+      "34ab727b-828d-4661-91b9-3680f562ed3d",
+      "77ee8ef7-72aa-4756-bcb9-fe48379f7dce"
+    ],
+    "replied_that_are_pinned_featured": 8,
+    "pinned_featured_five_star_total": 8,
+    "replied_non_pinned": 114,
+    "non_pinned_five_star_total": 826,
+    "replied_non_pinned_pct": 13.8,
+    "replied_in_first_20_newest": 5,
+    "replied_in_first_20_newest_ids": [
+      "f1320682-bcd0-4761-91a3-cf783f0abc99",
+      "058b0c48-d557-4cac-ae9f-d66f4835fc1d",
+      "dc5e2a31-6ded-442f-8cf9-57e4d431035d",
+      "11d55951-78e3-400a-90c7-e4bcc7f2885e",
+      "7d751eae-a5b7-4b26-92fd-d49ca6c15a0c"
+    ]
   }
 }

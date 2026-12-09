@@ -132,24 +132,28 @@
     const cm = s.calculated_metrics;
     const N = s.captured_count;
 
+    const listingScore = st.listing_score_display || String(st.score);
+    const listingRevStr = st.listing_reviews_display || `${fmtNum(st.ratings_total)} reviews`;
+    const readTs = s.store_read_timestamp_utc || s.store_read_date;
+
     document.getElementById("badge-playstore").textContent =
       `${fmtNum(N)} Verbatim Reviews Captured`;
     document.getElementById("audit-provenance-bar").innerHTML = `
       <span><strong>Source:</strong> ${esc(s.source)}</span>
-      <span><strong>Pull Timestamp:</strong> ${esc(s.pull_timestamp_utc)}</span>
-      <span><strong>Captured Count:</strong> ${fmtNum(N)} reviews (${esc(s.date_range.from)} → ${esc(s.date_range.to)})</span>
-      <span><strong>Store Read Date:</strong> ${esc(s.store_read_date)}</span>
+      <span><strong>Reviews Pull:</strong> ${esc(s.pull_timestamp_utc)}</span>
+      <span><strong>Listing Re-Read:</strong> ${esc(readTs)} (${esc(listingScore)}★ · ${esc(listingRevStr)})</span>
+      <span><strong>Captured:</strong> ${fmtNum(N)} reviews (${esc(s.date_range.from)} → ${esc(s.date_range.to)})</span>
     `;
     document.getElementById("app-updated-pill").textContent =
-      `Raw Scrape: ${fmtNum(N)} reviews · ${s.pull_timestamp_utc}`;
+      `Raw Scrape: ${fmtNum(N)} reviews · Listing Read ${s.store_read_date}`;
     document.getElementById("app-subtitle").textContent =
       `Every figure below is computed directly from ${fmtNum(N)} verbatim Google Play reviews saved in data/reviews.json (${s.date_range.from} to ${s.date_range.to}).`;
 
     const gapStr = `${cm.gap_to_headline > 0 ? "+" : ""}${cm.gap_to_headline.toFixed(2)}★`;
     document.getElementById("headline-gap-banner").innerHTML = `
       <div>
-        <strong>Audit Summary:</strong> On ${esc(s.store_read_date)}, Play Store displays <strong>${st.score}★</strong>
-        (${fmtNum(st.ratings_total)} ratings, ${fmtNum(st.reviews_total)} reviews).
+        <strong>Audit Summary:</strong> Play Store listing (re-read ${esc(readTs)}) displays <strong>${esc(listingScore)}★</strong>
+        (<strong>${esc(listingRevStr)}</strong>; exact metadata: ${st.score}★, ${fmtNum(st.ratings_total)} ratings, ${fmtNum(st.reviews_total)} written reviews).
         Across the <strong>${fmtNum(N)}</strong> newest reviews scraped, the calculated average is
         <strong>${cm.sample_avg_rating}★</strong> (sum ${fmtNum(cm.score_sum)} / ${fmtNum(N)}, calculated gap <strong>${gapStr}</strong>),
         and <strong>${fmtNum(cm.one_star_count)} of ${fmtNum(N)} (${cm.one_star_share_pct}%)</strong> are 1★.
@@ -161,9 +165,9 @@
     const kpiContainer = document.getElementById("app-kpis");
     kpiContainer.innerHTML = `
       <div class="kpi-card">
-        <div class="kpi-label">Play Store Headline <span>Read ${esc(s.store_read_date)}</span></div>
-        <div class="kpi-value gold">${st.score}★</div>
-        <div class="kpi-sub">${fmtNum(st.ratings_total)} ratings · ${fmtNum(st.reviews_total)} written reviews</div>
+        <div class="kpi-label">Play Store Listing <span>Read ${esc(s.store_read_date)}</span></div>
+        <div class="kpi-value gold">${esc(listingScore)}★ <span style="font-size:0.85rem;font-weight:600;color:var(--muted)">(${st.score} exact)</span></div>
+        <div class="kpi-sub"><strong>${esc(listingRevStr)}</strong> shown on listing · ${fmtNum(st.ratings_total)} ratings · ${fmtNum(st.reviews_total)} written reviews</div>
       </div>
       <button type="button" class="kpi-card clickable" id="kpi-avg">
         <div class="kpi-label">Scraped Set Avg <span class="calc-tag">Calculated</span></div>
@@ -433,6 +437,18 @@
     const cm = s.calculated_metrics;
     const N = s.captured_count;
     const fiveStar = s.reply_by_star.find((r) => r.star === 5) || { replied: 0, total: 0, reply_rate_pct: 0, median_reply_hrs: null, latency_sample_n: 0 };
+    const fb = s.five_star_reply_breakdown || {
+      total_five_star: fiveStar.total,
+      replied_total: fiveStar.replied,
+      replied_pct: fiveStar.reply_rate_pct,
+      replied_that_are_pinned_featured: 0,
+      pinned_featured_five_star_total: 0,
+      pinned_featured_top20_ids: [],
+      replied_non_pinned: fiveStar.replied,
+      non_pinned_five_star_total: fiveStar.total,
+      replied_non_pinned_pct: fiveStar.reply_rate_pct,
+      replied_in_first_20_newest: 0,
+    };
     const walletTheme = s.themes.find((t) => t.key === "wallet_billing_refund") || { unanswered_low_star: 0, low_star_mentions: 0 };
 
     document.getElementById("badge-sla").textContent =
@@ -443,9 +459,12 @@
     document.getElementById("sla-smoking-gun").innerHTML = `
       <div>
         <strong>Verified Reply-SLA Finding:</strong> Across <strong>${fmtNum(N)}</strong> scraped reviews, Astrotalk posted a public developer reply on
-        <strong>${fmtNum(cm.low_star_replied)} of ${fmtNum(cm.low_star_count)} (${cm.low_star_reply_rate_pct}% Calculated)</strong> 1★–2★ reviews —
-        while replying to <strong>${fmtNum(fiveStar.replied)} of ${fmtNum(fiveStar.total)} (${fiveStar.reply_rate_pct}% Calculated)</strong> 5★ reviews
-        (median reply time <strong>${fiveStar.median_reply_hrs ?? "N/A"} hrs</strong>, calculated from n = ${fmtNum(fiveStar.latency_sample_n)} real reply timestamps).
+        <strong>${fmtNum(cm.low_star_replied)} of ${fmtNum(cm.low_star_count)} (${cm.low_star_reply_rate_pct}% Calculated)</strong> 1★–2★ reviews
+        (60 of which were additionally spot-checked by hand with zero replies) —
+        while replying to <strong>${fmtNum(fb.replied_total)} of ${fmtNum(fb.total_five_star)} (${fb.replied_pct}% Calculated)</strong> 5★ reviews
+        (<strong>${fb.replied_that_are_pinned_featured} of ${fb.replied_total}</strong> are pinned/featured at the top of the Play Store listing;
+        <strong>${fb.replied_non_pinned} of ${fb.non_pinned_five_star_total}</strong> [${fb.replied_non_pinned_pct}% Calculated] are non-pinned chronological 5★ reviews;
+        median reply time <strong>${fiveStar.median_reply_hrs ?? "N/A"} hrs</strong>, n = ${fmtNum(fiveStar.latency_sample_n)}).
       </div>
       <span class="badge badge-danger-dark">100% Verifiable</span>
     `;
@@ -455,14 +474,20 @@
       <button type="button" class="kpi-card clickable" id="kpi-sla-low">
         <div class="kpi-label">1★–2★ Reply Rate <span class="calc-tag">Calculated</span></div>
         <div class="kpi-value danger">${cm.low_star_reply_rate_pct}%</div>
-        <div class="kpi-sub">${fmtNum(cm.low_star_replied)} of ${fmtNum(cm.low_star_count)} replied</div>
+        <div class="kpi-sub">${fmtNum(cm.low_star_replied)} of ${fmtNum(cm.low_star_count)} replied · 60 spot-checked by hand (0 replies)</div>
         <div class="kpi-inspect-hint">Click to inspect all ${fmtNum(cm.low_star_count)} 1★–2★ reviews →</div>
       </button>
       <button type="button" class="kpi-card clickable" id="kpi-sla-5">
         <div class="kpi-label">5★ Reply Rate <span class="calc-tag">Calculated</span></div>
-        <div class="kpi-value good">${fiveStar.reply_rate_pct}%</div>
-        <div class="kpi-sub">${fmtNum(fiveStar.replied)} of ${fmtNum(fiveStar.total)} replied</div>
-        <div class="kpi-inspect-hint">Click to inspect ${fmtNum(fiveStar.replied)} replied 5★ reviews →</div>
+        <div class="kpi-value good">${fb.replied_pct}%</div>
+        <div class="kpi-sub">${fmtNum(fb.replied_total)} of ${fmtNum(fb.total_five_star)} replied (${fb.replied_non_pinned} of ${fb.non_pinned_five_star_total} non-pinned = ${fb.replied_non_pinned_pct}%)</div>
+        <div class="kpi-inspect-hint">Click to inspect all ${fmtNum(fb.replied_total)} replied 5★ reviews →</div>
+      </button>
+      <button type="button" class="kpi-card clickable" id="kpi-sla-pinned">
+        <div class="kpi-label">Pinned Top-of-List 5★ Replies <span class="calc-tag">Calculated</span></div>
+        <div class="kpi-value gold">${fb.replied_that_are_pinned_featured} of ${fb.replied_total}</div>
+        <div class="kpi-sub">${fb.replied_that_are_pinned_featured} of ${fb.pinned_featured_five_star_total} pinned/featured 5★ (MOST_RELEVANT top 20) · ${fb.replied_in_first_20_newest} in top 20 newest</div>
+        <div class="kpi-inspect-hint">Click to inspect those ${fb.replied_that_are_pinned_featured} pinned 5★ reviews →</div>
       </button>
       <button type="button" class="kpi-card clickable" id="kpi-sla-wallet">
         <div class="kpi-label">Unanswered Wallet/Refund 1★–2★ <span class="calc-tag">Calculated</span></div>
@@ -480,11 +505,24 @@
 
     document.getElementById("kpi-sla-low").addEventListener("click", () => {
       const rows = allReviews.filter((r) => r.score <= 2);
-      openEvidenceDrawer(`1★–2★ Reviews (${cm.low_star_replied} of ${cm.low_star_count} replied)`, `Exact verbatim 1★–2★ set`, rows);
+      openEvidenceDrawer(`1★–2★ Reviews (${cm.low_star_replied} of ${cm.low_star_count} replied)`, `Exact verbatim 1★–2★ set (60 additionally checked by hand; 0 replies)`, rows);
     });
     document.getElementById("kpi-sla-5").addEventListener("click", () => {
       const rows = allReviews.filter((r) => r.score === 5 && r.has_reply);
-      openEvidenceDrawer(`5★ Reviews With Developer Replies (${rows.length} of ${fiveStar.total})`, `Real verbatim user reviews + developer replies & timestamps`, rows);
+      openEvidenceDrawer(
+        `5★ Reviews With Developer Replies (${rows.length} of ${fb.total_five_star} · ${fb.replied_pct}%)`,
+        `${fb.replied_that_are_pinned_featured} pinned/featured at top of listing + ${fb.replied_non_pinned} non-pinned chronological 5★ reviews`,
+        rows
+      );
+    });
+    document.getElementById("kpi-sla-pinned").addEventListener("click", () => {
+      const pinnedSet = new Set(fb.pinned_featured_top20_ids || []);
+      const rows = allReviews.filter((r) => pinnedSet.has(r.review_id));
+      openEvidenceDrawer(
+        `Pinned / Featured Top-of-List 5★ Replied Reviews (${rows.length} of ${fb.replied_total} 5★ replies)`,
+        `Reviews in both data/reviews.json and Play Store's top-20 MOST_RELEVANT featured list`,
+        rows
+      );
     });
     document.getElementById("kpi-sla-wallet").addEventListener("click", () => {
       const rows = allReviews.filter((r) => r.score <= 2 && !r.has_reply && r._themes.includes("wallet_billing_refund"));

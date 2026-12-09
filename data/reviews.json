@@ -8,10 +8,12 @@
   "store_metadata": {
     "title": "Astrotalk - Talk to Astrologer",
     "developer": "Astrology & Horoscope",
+    "listing_score_display": "4.6",
+    "listing_reviews_display": "1.77M reviews",
     "score": 4.63,
-    "score_exact": 4.6260524,
+    "score_exact": 4.62605,
     "ratings_total": 1770927,
-    "reviews_total": 285730,
+    "reviews_total": 285732,
     "installs": "100,000,000+",
     "current_version": "1.1.548"
   },
@@ -16816,5 +16818,28 @@
       "reply_latency_hrs": null,
       "thumbs_up": 0
     }
+  ],
+  "store_read_timestamp_utc": "2026-12-09 12:37:49 UTC",
+  "pinned_top20_most_relevant_ids": [
+    "020774cc-4b14-498f-86d4-542e2f2238e7",
+    "2aa983e3-6baf-4cda-a50c-19b3c6fcaa3b",
+    "34ab727b-828d-4661-91b9-3680f562ed3d",
+    "4b94f486-7df9-4744-a808-26d5a9e0ce94",
+    "4cfad3cc-5f57-4c5d-9192-922a5bc6c442",
+    "4f342157-9f02-4beb-9514-6911e3774903",
+    "5c8b3f15-a099-49e8-984e-be33017df16c",
+    "617acc55-e5da-46a8-bb3f-3a15dec97b37",
+    "6ac665aa-0008-4b3a-b430-029e2af5867e",
+    "77ee8ef7-72aa-4756-bcb9-fe48379f7dce",
+    "7e1aa1f5-7706-44c4-b420-6b3c7118b038",
+    "8eed8881-8c72-4ef0-b03d-d73e6a919810",
+    "96dfcc0d-186e-48de-b249-d29895095e7c",
+    "a85e15c7-e5e3-4666-80b8-9e17a17cfbd2",
+    "a88d177f-1f17-4bad-83d7-7c3a2e424374",
+    "c028d0a8-5811-4e9a-971f-4c646cd5705b",
+    "cc0ee1f0-29ea-4db3-a52f-584a62813bfb",
+    "dc5e2a31-6ded-442f-8cf9-57e4d431035d",
+    "e2323716-e5b1-494e-8465-7083409a1479",
+    "ffeb93a2-3318-45b7-a842-b4beb885a1ce"
   ]
 }
